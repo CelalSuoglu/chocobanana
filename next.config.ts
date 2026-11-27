@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdfkit"],
   outputFileTracingIncludes: {
     "/api/webhooks/stripe": ["./public/logo.jpg", "./assets/fonts/NotoSans-Regular.ttf", "./assets/fonts/NotoSans-Bold.ttf"],
+    "/owner/reports/export": ["./public/logo.jpg", "./assets/fonts/NotoSans-Regular.ttf", "./assets/fonts/NotoSans-Bold.ttf"],
+    "/owner/orders/[id]/invoice": ["./public/logo.jpg", "./assets/fonts/NotoSans-Regular.ttf", "./assets/fonts/NotoSans-Bold.ttf"],
   },
   async headers() {
     return [

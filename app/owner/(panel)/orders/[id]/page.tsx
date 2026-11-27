@@ -39,6 +39,19 @@ export default async function OwnerOrderDetailPage({
         Order {displayOrderNumber(order.publicNumber)}
       </h1>
       <p className="mt-1 text-xs text-chocolate-soft">{order.id}</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a
+          href={`/owner/orders/${order.id}/invoice`}
+          target="_blank"
+          rel="noreferrer"
+          className="owner-btn"
+        >
+          View invoice
+        </a>
+        <a href={`/owner/orders/${order.id}/invoice?download=1`} className="owner-btn">
+          Download invoice PDF
+        </a>
+      </div>
 
       <dl className="mt-8 grid gap-4 sm:grid-cols-2">
         <div>
