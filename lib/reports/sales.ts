@@ -8,6 +8,23 @@ export const REPORT_TIME_ZONE = "America/Toronto";
 
 export type ReportPeriod = { year: number; month: number | null };
 
+/** Club packages were briefly listed at CA$2 to test checkout before launch. */
+const TEST_PRICE_CENTS = 200;
+
+/**
+ * Orders that are not real sales: Stripe test mode, the pre-launch CA$2 test
+ * price, and orders refunded in full (a refunded test buy nets to zero).
+ */
+function isTestOrder(row: {
+  stripeCheckoutSessionId: string;
+  items: { catalogProductId: string; unitAmountCadCents: number }[];
+}): boolean {
+  if (row.stripeCheckoutSessionId.startsWith("cs_test_")) return true;
+  return row.items.some(
+    (item) => item.catalogProductId.startsWith("snail-mail-") && item.unitAmountCadCents === TEST_PRICE_CENTS,
+  );
+}
+
 export type ReportOrder = {
   id: string;
   number: string;
@@ -46,6 +63,8 @@ export type SalesReport = {
   byRegion: { region: string; totals: ReportTotals }[];
   byProduct: { name: string; quantity: number; amountCents: number }[];
   orders: ReportOrder[];
+  /** Test and fully refunded orders left out of every figure. */
+  excluded: number;
 };
 
 const MONTHS = [
@@ -121,10 +140,15 @@ export async function loadSalesReport(period: ReportPeriod): Promise<SalesReport
   });
 
   const orders: ReportOrder[] = [];
+  let excluded = 0;
   for (const row of rows) {
     const local = localParts(row.createdAt);
     if (local.year !== period.year) continue;
     if (period.month && local.month !== period.month) continue;
+    if (isTestOrder(row) || row.paymentStatus !== "PAID") {
+      excluded += 1;
+      continue;
+    }
     const subtotalCents = row.items.reduce(
       (sum, item) => sum + item.unitAmountCadCents * item.quantity,
       0,
@@ -196,6 +220,7 @@ export async function loadSalesReport(period: ReportPeriod): Promise<SalesReport
       .map(([name, value]) => ({ name, ...value }))
       .sort((a, b) => b.amountCents - a.amountCents),
     orders,
+    excluded,
   };
 }
 
@@ -235,8 +260,6 @@ export function salesReportCsv(report: SalesReport): string {
     dollars(report.sales.subtotalCents), dollars(report.sales.discountCents),
     dollars(report.sales.shippingCents), dollars(report.sales.taxCents),
     dollars(report.sales.totalCents)].map(csvCell).join(","));
-  lines.push(["Refunded", "", "", "", "", "", "", `${report.refunds.orders} orders`, "", "", "", "",
-    dollars(report.refunds.totalCents)].map(csvCell).join(","));
   // BOM so Excel opens accented names correctly.
   return `﻿${lines.join("\r\n")}\r\n`;
 }

@@ -45,7 +45,7 @@ export default async function OwnerReportsPage({
     ["Product sales after discounts", formatCad(report.sales.subtotalCents - report.sales.discountCents)],
     ["Shipping charged", formatCad(report.sales.shippingCents)],
     ["Sales tax collected", formatCad(report.sales.taxCents)],
-    ["Refunded", `${report.refunds.orders} · ${formatCad(report.refunds.totalCents)}`],
+
   ];
 
   return (
@@ -85,6 +85,11 @@ export default async function OwnerReportsPage({
       </form>
 
       <h2 className="mt-8 font-serif text-2xl text-chocolate">{report.label}</h2>
+      {report.excluded > 0 ? (
+        <p className="mt-1 text-xs text-chocolate-soft">
+          {report.excluded} test or fully refunded {report.excluded === 1 ? "order is" : "orders are"} left out.
+        </p>
+      ) : null}
       <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map(([label, value]) => (
           <div key={label} className="owner-card p-4">

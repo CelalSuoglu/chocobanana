@@ -76,7 +76,6 @@ function draw(doc: PDFKit.PDFDocument, report: SalesReport) {
     ["Shipping charged", formatCad(report.sales.shippingCents)],
     ["Sales tax collected", formatCad(report.sales.taxCents)],
     ["Gross receipts (total charged)", formatCad(report.sales.totalCents)],
-    ["Refunded orders (not included above)", `${report.refunds.orders} · ${formatCad(report.refunds.totalCents)}`],
   ];
   doc.rect(left, y - 4, width, summary.length * 18 + 10).fill(WASH);
   for (const [label, value] of summary) {
