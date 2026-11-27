@@ -15,10 +15,15 @@ const TEST_PRICE_CENTS = 200;
  * Orders that are not real sales: Stripe test mode, the pre-launch CA$2 test
  * price, and orders refunded in full (a refunded test buy nets to zero).
  */
+/** Checkout tests paid with a real card before launch; listed by order number. */
+const TEST_ORDER_NUMBERS = new Set(["6805V"]);
+
 function isTestOrder(row: {
+  publicNumber: string;
   stripeCheckoutSessionId: string;
   items: { catalogProductId: string; unitAmountCadCents: number }[];
 }): boolean {
+  if (TEST_ORDER_NUMBERS.has(row.publicNumber.toUpperCase())) return true;
   if (row.stripeCheckoutSessionId.startsWith("cs_test_")) return true;
   return row.items.some(
     (item) => item.catalogProductId.startsWith("snail-mail-") && item.unitAmountCadCents === TEST_PRICE_CENTS,
