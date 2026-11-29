@@ -47,21 +47,24 @@ export function snailMailRegionLabel(region: SnailMailRegion): string {
 export function snailMailProductId(
   term: SnailMailTerm,
   region: SnailMailRegion,
+  /** "2027-01": the first envelope. Omitted for older packages with no fixed start. */
+  startKey?: string | null,
 ): string {
-  return `snail-mail-${term}-${region}`;
+  const base = `snail-mail-${term}-${region}`;
+  return startKey ? `${base}-from-${startKey}` : base;
 }
 
 export function parseSnailMailProductId(
   productId: string,
-): { term: SnailMailTerm; region: SnailMailRegion } | null {
-  const match = /^snail-mail-(1|3|6|12)-(canada|usa|international)$/.exec(
+): { term: SnailMailTerm; region: SnailMailRegion; startKey: string | null } | null {
+  const match = /^snail-mail-(1|3|6|12)-(canada|usa|international)(?:-from-(\d{4}-\d{2}))?$/.exec(
     productId,
   );
   if (!match) return null;
   const term = Number(match[1]);
   const region = match[2];
   if (!isSnailMailTerm(term) || !isSnailMailRegion(region)) return null;
-  return { term, region };
+  return { term, region, startKey: match[3] ?? null };
 }
 
 /** Countries Stripe may collect for a priced region. */

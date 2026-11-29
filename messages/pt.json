@@ -310,7 +310,13 @@
     "januaryKicker": "edição 02 · próximo envelope",
     "januaryTitle": "O que vem no envelope de janeiro",
     "januaryBody": "Uma carta de Didem e Winnie, um cartão-postal, duas folhas de adesivos A6, um mini calendário de janeiro e uma música surpresa para escanear no verso.",
-    "januaryAlt": "Mail Club de janeiro, edição 02: cartão-postal frente e verso, carta de Didem e Winnie, duas folhas de adesivos, mini calendário e cartão com música surpresa"
+    "januaryAlt": "Mail Club de janeiro, edição 02: cartão-postal frente e verso, carta de Didem e Winnie, duas folhas de adesivos, mini calendário e cartão com música surpresa",
+    "issuesTitle": "Escolha seu primeiro envelope",
+    "issuesLead": "Cada mês tem seu próprio envelope. Escolha com qual começar e depois 1, 3, 6 ou 12 meses.",
+    "issueCta": "Ver o conteúdo e participar",
+    "fromPrice": "a partir de {price}",
+    "startsWith": "Seu pacote começa com o envelope de {month} e depois chega um envelope por mês.",
+    "issueLabel": "edição {n}"
   },
   "pastLetters": {
     "eyebrow": "do arquivo",

@@ -310,7 +310,13 @@
     "januaryKicker": "Ausgabe 02 · nächster Umschlag",
     "januaryTitle": "Das steckt im Januar-Umschlag",
     "januaryBody": "Ein Brief von Didem & Winnie, eine Postkarte, zwei A6-Stickerbögen, ein Mini-Januarkalender und ein Überraschungssong zum Scannen auf der Rückseite.",
-    "januaryAlt": "Januar Mail Club, Ausgabe 02: Postkarte Vorder- und Rückseite, Brief von Didem und Winnie, zwei Stickerbögen, Minikalender und Überraschungssong-Karte"
+    "januaryAlt": "Januar Mail Club, Ausgabe 02: Postkarte Vorder- und Rückseite, Brief von Didem und Winnie, zwei Stickerbögen, Minikalender und Überraschungssong-Karte",
+    "issuesTitle": "Wähle deinen ersten Umschlag",
+    "issuesLead": "Jeder Monat hat seinen eigenen Umschlag. Wähle, mit welchem du startest, dann 1, 3, 6 oder 12 Monate.",
+    "issueCta": "Inhalt ansehen & mitmachen",
+    "fromPrice": "ab {price}",
+    "startsWith": "Dein Paket beginnt mit dem Umschlag für {month}, danach kommt jeden Monat einer.",
+    "issueLabel": "Ausgabe {n}"
   },
   "pastLetters": {
     "eyebrow": "aus dem Archiv",

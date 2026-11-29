@@ -310,7 +310,13 @@
     "januaryKicker": "第 02 期 · 下一个信封",
     "januaryTitle": "一月信封里有什么",
     "januaryBody": "一封来自 Didem 和 Winnie 的信、一张明信片、两张 A6 贴纸、一份一月迷你日历，以及背面扫码收听的惊喜歌曲。",
-    "januaryAlt": "一月 Mail Club 第 02 期：明信片正反面、Didem 和 Winnie 的来信、两张贴纸、迷你日历和惊喜歌曲卡"
+    "januaryAlt": "一月 Mail Club 第 02 期：明信片正反面、Didem 和 Winnie 的来信、两张贴纸、迷你日历和惊喜歌曲卡",
+    "issuesTitle": "选择你的第一个信封",
+    "issuesLead": "每个月都有自己的信封。选择从哪个开始，再选择 1、3、6 或 12 个月。",
+    "issueCta": "查看内容并加入",
+    "fromPrice": "{price} 起",
+    "startsWith": "你的套餐从{month}的信封开始，之后每月一封。",
+    "issueLabel": "第 {n} 期"
   },
   "pastLetters": {
     "eyebrow": "来自档案",

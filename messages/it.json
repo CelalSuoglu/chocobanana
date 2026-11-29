@@ -310,7 +310,13 @@
     "januaryKicker": "numero 02 · prossima busta",
     "januaryTitle": "Cosa c'è nella busta di gennaio",
     "januaryBody": "Una lettera di Didem e Winnie, una cartolina, due fogli di sticker A6, un mini calendario di gennaio e una canzone a sorpresa da scansionare sul retro.",
-    "januaryAlt": "Mail Club di gennaio, numero 02: cartolina fronte e retro, lettera di Didem e Winnie, due fogli di sticker, mini calendario e cartolina con canzone a sorpresa"
+    "januaryAlt": "Mail Club di gennaio, numero 02: cartolina fronte e retro, lettera di Didem e Winnie, due fogli di sticker, mini calendario e cartolina con canzone a sorpresa",
+    "issuesTitle": "Scegli la tua prima busta",
+    "issuesLead": "Ogni mese ha la sua busta. Scegli da quale iniziare, poi 1, 3, 6 o 12 mesi.",
+    "issueCta": "Guarda dentro e unisciti",
+    "fromPrice": "da {price}",
+    "startsWith": "Il tuo pacchetto inizia con la busta di {month}, poi una busta ogni mese.",
+    "issueLabel": "numero {n}"
   },
   "pastLetters": {
     "eyebrow": "dall'archivio",

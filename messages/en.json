@@ -310,7 +310,13 @@
     "januaryKicker": "issue 02 · next envelope",
     "januaryTitle": "What's inside the January envelope",
     "januaryBody": "A letter from Didem & Winnie, a postcard, two A6 sticker sheets, a mini January calendar and a surprise song to scan on the back.",
-    "januaryAlt": "January Mail Club, issue 02: postcard front and back, a letter from Didem and Winnie, two sticker sheets, a mini calendar and a surprise song card"
+    "januaryAlt": "January Mail Club, issue 02: postcard front and back, a letter from Didem and Winnie, two sticker sheets, a mini calendar and a surprise song card",
+    "issuesTitle": "Choose your first envelope",
+    "issuesLead": "Each month has its own envelope. Pick the one you want to start with, then choose 1, 3, 6 or 12 months.",
+    "issueCta": "See inside & join",
+    "fromPrice": "from {price}",
+    "startsWith": "Your package starts with the {month} envelope, then one envelope each month after.",
+    "issueLabel": "issue {n}"
   },
   "pastLetters": {
     "eyebrow": "from the archive",

@@ -10,6 +10,7 @@ import {
   type SnailMailTerm,
 } from "@/lib/catalog/snail-mail";
 import { stickerSheetListings } from "@/lib/catalog/sticker-sheets";
+import { CLUB_ISSUES, issueMonthLabel, issueStartKey } from "@/lib/catalog/club-issues";
 
 /**
  * Payment kind differences (do not assume one model for the whole shop):
@@ -130,11 +131,18 @@ const stickerProducts: CatalogProduct[] = stickerSheetListings.map((sheet) => ({
   family: "sticker" as const,
 }));
 
-const snailMailProducts: CatalogProduct[] = SNAIL_MAIL_TERMS.flatMap((term) =>
+/** Packages with no fixed start (older carts) plus one set per club issue. */
+const snailMailStarts: { key: string | null; label: string | null }[] = [
+  { key: null, label: null },
+  ...CLUB_ISSUES.map((issue) => ({ key: issueStartKey(issue), label: issueMonthLabel(issue) })),
+];
+
+const snailMailProducts: CatalogProduct[] = snailMailStarts.flatMap((start) =>
+  SNAIL_MAIL_TERMS.flatMap((term) =>
   SNAIL_MAIL_REGIONS.map((region) => ({
-    id: snailMailProductId(term, region),
-    nameEn: `Snail Mail Club — ${snailMailTermLabel(term)} — ${snailMailRegionLabel(region)}`,
-    descriptionEn: `${term} envelope${term === 1 ? "" : "s"}, one each month. Standard postage is included. Paid once and does not renew.`,
+    id: snailMailProductId(term, region, start.key),
+    nameEn: `Snail Mail Club — ${snailMailTermLabel(term)} — ${snailMailRegionLabel(region)}${start.label ? ` — starts ${start.label}` : ""}`,
+    descriptionEn: `${term} envelope${term === 1 ? "" : "s"}, one each month${start.label ? `, starting with the ${start.label} envelope` : ""}. Standard postage is included. Paid once and does not renew.`,
     kind: "one_time" as const,
     amountCadCents: snailMailPriceCadCents(region, term),
     currency: baseCurrency,
@@ -144,6 +152,7 @@ const snailMailProducts: CatalogProduct[] = SNAIL_MAIL_TERMS.flatMap((term) =>
     family: "snail_mail" as const,
     snailMail: { termMonths: term, region },
   })),
+  ),
 );
 
 export const catalogProducts: readonly CatalogProduct[] = [

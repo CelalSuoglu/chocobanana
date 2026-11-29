@@ -310,7 +310,13 @@
     "januaryKicker": "sayı 02 · sıradaki zarf",
     "januaryTitle": "Ocak zarfında neler var",
     "januaryBody": "Didem ve Winnie'den bir mektup, bir kartpostal, iki A6 sticker sayfası, mini bir Ocak takvimi ve arkasında okutulacak sürpriz bir şarkı.",
-    "januaryAlt": "Ocak Mail Club, sayı 02: kartpostalın önü ve arkası, Didem ve Winnie'den mektup, iki sticker sayfası, mini takvim ve sürpriz şarkı kartı"
+    "januaryAlt": "Ocak Mail Club, sayı 02: kartpostalın önü ve arkası, Didem ve Winnie'den mektup, iki sticker sayfası, mini takvim ve sürpriz şarkı kartı",
+    "issuesTitle": "İlk zarfını seç",
+    "issuesLead": "Her ayın kendine ait bir zarfı var. Başlamak istediğin zarfı seç, sonra 1, 3, 6 ya da 12 ay seç.",
+    "issueCta": "İçine bak ve katıl",
+    "fromPrice": "{price}'dan başlayan",
+    "startsWith": "Paketin {month} zarfıyla başlar, sonra her ay bir zarf gelir.",
+    "issueLabel": "sayı {n}"
   },
   "pastLetters": {
     "eyebrow": "arşivden",

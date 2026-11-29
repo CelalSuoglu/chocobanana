@@ -310,7 +310,13 @@
     "januaryKicker": "numéro 02 · prochaine enveloppe",
     "januaryTitle": "Ce que contient l'enveloppe de janvier",
     "januaryBody": "Une lettre de Didem et Winnie, une carte postale, deux planches de stickers A6, un mini calendrier de janvier et une chanson surprise à scanner au dos.",
-    "januaryAlt": "Mail Club de janvier, numéro 02 : carte postale recto verso, lettre de Didem et Winnie, deux planches de stickers, mini calendrier et carte chanson surprise"
+    "januaryAlt": "Mail Club de janvier, numéro 02 : carte postale recto verso, lettre de Didem et Winnie, deux planches de stickers, mini calendrier et carte chanson surprise",
+    "issuesTitle": "Choisissez votre première enveloppe",
+    "issuesLead": "Chaque mois a son enveloppe. Choisissez celle par laquelle commencer, puis 1, 3, 6 ou 12 mois.",
+    "issueCta": "Voir le contenu et rejoindre",
+    "fromPrice": "à partir de {price}",
+    "startsWith": "Votre forfait commence avec l'enveloppe de {month}, puis une enveloppe chaque mois.",
+    "issueLabel": "numéro {n}"
   },
   "pastLetters": {
     "eyebrow": "dans les archives",

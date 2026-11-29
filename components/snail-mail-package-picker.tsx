@@ -17,6 +17,8 @@ import type { Locale } from "@/lib/i18n/config";
 type SnailMailPackagePickerProps = {
   locale: Locale;
   enabled: boolean;
+  /** "2027-01": the package starts with this envelope. */
+  startKey?: string;
   labels: {
     listedPriceLabel: string;
     termLabel: string;
@@ -57,11 +59,12 @@ const regionLabels = {
 export function SnailMailPackagePicker({
   locale,
   enabled,
+  startKey,
   labels,
 }: SnailMailPackagePickerProps) {
   const [term, setTerm] = useState<SnailMailTerm>(1);
   const [region, setRegion] = useState<SnailMailRegion>("canada");
-  const productId = snailMailProductId(term, region);
+  const productId = snailMailProductId(term, region, startKey);
   const priced = formatCatalogPrice({
     amountCadCents: snailMailPriceCadCents(region, term),
     locale,

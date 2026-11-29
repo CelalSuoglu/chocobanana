@@ -310,7 +310,13 @@
     "januaryKicker": "número 02 · próximo sobre",
     "januaryTitle": "Qué trae el sobre de enero",
     "januaryBody": "Una carta de Didem y Winnie, una postal, dos hojas de stickers A6, un mini calendario de enero y una canción sorpresa para escanear en el reverso.",
-    "januaryAlt": "Mail Club de enero, número 02: postal por ambos lados, carta de Didem y Winnie, dos hojas de stickers, mini calendario y tarjeta de canción sorpresa"
+    "januaryAlt": "Mail Club de enero, número 02: postal por ambos lados, carta de Didem y Winnie, dos hojas de stickers, mini calendario y tarjeta de canción sorpresa",
+    "issuesTitle": "Elige tu primer sobre",
+    "issuesLead": "Cada mes tiene su propio sobre. Elige con cuál empezar y luego 1, 3, 6 o 12 meses.",
+    "issueCta": "Ver el contenido y unirme",
+    "fromPrice": "desde {price}",
+    "startsWith": "Tu paquete empieza con el sobre de {month} y luego llega uno cada mes.",
+    "issueLabel": "número {n}"
   },
   "pastLetters": {
     "eyebrow": "del archivo",
