@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "bu ayın zarfı",
+    "insideKicker": "sayı 01 · Aralık",
     "insideTitle": "Aralık zarfında neler var",
     "insideBody": "Her ay biraz farklı. Aralık zarfına giren her şey burada.",
     "insideAltEnvelope": "Aralık Mail Club kartları, mektup ve sticker sayfasıyla dolu açık bir zarf",
-    "insideAltContents": "Aralık Mail Club zarfındaki her parça, etiketleriyle"
+    "insideAltContents": "Aralık Mail Club zarfındaki her parça, etiketleriyle",
+    "januaryKicker": "sayı 02 · sıradaki zarf",
+    "januaryTitle": "Ocak zarfında neler var",
+    "januaryBody": "Didem ve Winnie'den bir mektup, bir kartpostal, iki A6 sticker sayfası, mini bir Ocak takvimi ve arkasında okutulacak sürpriz bir şarkı.",
+    "januaryAlt": "Ocak Mail Club, sayı 02: kartpostalın önü ve arkası, Didem ve Winnie'den mektup, iki sticker sayfası, mini takvim ve sürpriz şarkı kartı"
   },
   "pastLetters": {
     "eyebrow": "arşivden",

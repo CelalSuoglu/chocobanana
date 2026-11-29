@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "l'enveloppe du mois",
+    "insideKicker": "numéro 01 · décembre",
     "insideTitle": "Ce que contient l'enveloppe de décembre",
     "insideBody": "Chaque mois est un peu différent. Voici tout ce qui se glisse dans l'enveloppe de décembre.",
     "insideAltEnvelope": "Une enveloppe ouverte débordant de cartes, d'une lettre et d'une planche de stickers du Mail Club de décembre",
-    "insideAltContents": "Tout le contenu de l'enveloppe du Mail Club de décembre, légendé"
+    "insideAltContents": "Tout le contenu de l'enveloppe du Mail Club de décembre, légendé",
+    "januaryKicker": "numéro 02 · prochaine enveloppe",
+    "januaryTitle": "Ce que contient l'enveloppe de janvier",
+    "januaryBody": "Une lettre de Didem et Winnie, une carte postale, deux planches de stickers A6, un mini calendrier de janvier et une chanson surprise à scanner au dos.",
+    "januaryAlt": "Mail Club de janvier, numéro 02 : carte postale recto verso, lettre de Didem et Winnie, deux planches de stickers, mini calendrier et carte chanson surprise"
   },
   "pastLetters": {
     "eyebrow": "dans les archives",

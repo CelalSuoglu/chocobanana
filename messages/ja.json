@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "今月の封筒",
+    "insideKicker": "第1号 · 12月",
     "insideTitle": "12月の封筒の中身",
     "insideBody": "毎月少しずつ違います。12月の封筒に入るものをすべてご紹介します。",
     "insideAltEnvelope": "12月のメールクラブのカード、手紙、ステッカーシートがあふれる開いた封筒",
-    "insideAltContents": "12月のメールクラブの封筒に入るアイテム(ラベル付き)"
+    "insideAltContents": "12月のメールクラブの封筒に入るアイテム(ラベル付き)",
+    "januaryKicker": "第2号 · 次の封筒",
+    "januaryTitle": "1月の封筒の中身",
+    "januaryBody": "ディデムとウィニーからの手紙、ポストカード、A6ステッカーシート2枚、1月のミニカレンダー、裏面をスキャンして聴くサプライズソング。",
+    "januaryAlt": "1月のメールクラブ第2号：ポストカード（表と裏）、ディデムとウィニーからの手紙、ステッカーシート2枚、ミニカレンダー、サプライズソングカード"
   },
   "pastLetters": {
     "eyebrow": "アーカイブより",

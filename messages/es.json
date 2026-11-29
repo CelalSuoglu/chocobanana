@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "el sobre de este mes",
+    "insideKicker": "número 01 · diciembre",
     "insideTitle": "Qué trae el sobre de diciembre",
     "insideBody": "Cada mes es un poco distinto. Aquí está todo lo que va en el sobre de diciembre.",
     "insideAltEnvelope": "Un sobre abierto lleno de tarjetas, una carta y una hoja de stickers del Mail Club de diciembre",
-    "insideAltContents": "Todo lo que trae el sobre del Mail Club de diciembre, con etiquetas"
+    "insideAltContents": "Todo lo que trae el sobre del Mail Club de diciembre, con etiquetas",
+    "januaryKicker": "número 02 · próximo sobre",
+    "januaryTitle": "Qué trae el sobre de enero",
+    "januaryBody": "Una carta de Didem y Winnie, una postal, dos hojas de stickers A6, un mini calendario de enero y una canción sorpresa para escanear en el reverso.",
+    "januaryAlt": "Mail Club de enero, número 02: postal por ambos lados, carta de Didem y Winnie, dos hojas de stickers, mini calendario y tarjeta de canción sorpresa"
   },
   "pastLetters": {
     "eyebrow": "del archivo",

@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "der Umschlag dieses Monats",
+    "insideKicker": "Ausgabe 01 · Dezember",
     "insideTitle": "Das steckt im Dezember-Umschlag",
     "insideBody": "Jeder Monat ist ein bisschen anders. Hier ist alles, was im Dezember-Umschlag steckt.",
     "insideAltEnvelope": "Ein offener Umschlag voller Karten, einem Brief und einem Stickerbogen des Dezember Mail Club",
-    "insideAltContents": "Alle Teile im Dezember-Umschlag des Mail Club, beschriftet"
+    "insideAltContents": "Alle Teile im Dezember-Umschlag des Mail Club, beschriftet",
+    "januaryKicker": "Ausgabe 02 · nächster Umschlag",
+    "januaryTitle": "Das steckt im Januar-Umschlag",
+    "januaryBody": "Ein Brief von Didem & Winnie, eine Postkarte, zwei A6-Stickerbögen, ein Mini-Januarkalender und ein Überraschungssong zum Scannen auf der Rückseite.",
+    "januaryAlt": "Januar Mail Club, Ausgabe 02: Postkarte Vorder- und Rückseite, Brief von Didem und Winnie, zwei Stickerbögen, Minikalender und Überraschungssong-Karte"
   },
   "pastLetters": {
     "eyebrow": "aus dem Archiv",

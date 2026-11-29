@@ -129,6 +129,24 @@ export default async function MailClubPage({
 
       <section className="mt-16 grid items-center gap-8 border-t border-line pt-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
         <div>
+          <p className="kicker">{dict.mailClub.januaryKicker}</p>
+          <h2 className="mt-2 font-serif text-3xl leading-tight text-chocolate md:text-4xl">
+            {dict.mailClub.januaryTitle}
+          </h2>
+          <p className="body-copy mt-3">{dict.mailClub.januaryBody}</p>
+        </div>
+        <Image
+          src="/mail-club/january-inside.jpg"
+          alt={dict.mailClub.januaryAlt}
+          width={1080}
+          height={1349}
+          sizes="(min-width: 768px) 55vw, 95vw"
+          className="mx-auto w-full max-w-xl rounded-[1.75rem] shadow-[0_18px_40px_-18px_rgba(75,40,27,0.45)]"
+        />
+      </section>
+
+      <section className="mt-16 grid items-center gap-8 border-t border-line pt-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
+        <div>
           <p className="kicker">{dict.mailClub.insideKicker}</p>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-chocolate md:text-4xl">
             {dict.mailClub.insideTitle}

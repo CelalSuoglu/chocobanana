@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "la busta di questo mese",
+    "insideKicker": "numero 01 · dicembre",
     "insideTitle": "Cosa c'è nella busta di dicembre",
     "insideBody": "Ogni mese è un po' diverso. Ecco tutto ciò che c'è nella busta di dicembre.",
     "insideAltEnvelope": "Una busta aperta piena di cartoline, una lettera e un foglio di sticker del Mail Club di dicembre",
-    "insideAltContents": "Tutto il contenuto della busta del Mail Club di dicembre, con etichette"
+    "insideAltContents": "Tutto il contenuto della busta del Mail Club di dicembre, con etichette",
+    "januaryKicker": "numero 02 · prossima busta",
+    "januaryTitle": "Cosa c'è nella busta di gennaio",
+    "januaryBody": "Una lettera di Didem e Winnie, una cartolina, due fogli di sticker A6, un mini calendario di gennaio e una canzone a sorpresa da scansionare sul retro.",
+    "januaryAlt": "Mail Club di gennaio, numero 02: cartolina fronte e retro, lettera di Didem e Winnie, due fogli di sticker, mini calendario e cartolina con canzone a sorpresa"
   },
   "pastLetters": {
     "eyebrow": "dall'archivio",

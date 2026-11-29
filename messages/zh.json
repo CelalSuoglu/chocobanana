@@ -302,11 +302,15 @@
       "Renewal, pause, and cancel rules",
       "Checkout opens when payments are turned on."
     ],
-    "insideKicker": "本月的信封",
+    "insideKicker": "第 01 期 · 十二月",
     "insideTitle": "十二月信封里有什么",
     "insideBody": "每个月都有些不同。这里是十二月信封里的全部内容。",
     "insideAltEnvelope": "一个打开的信封,装满十二月 Mail Club 的卡片、一封信和一张贴纸",
-    "insideAltContents": "十二月 Mail Club 信封里的每件物品(附标签)"
+    "insideAltContents": "十二月 Mail Club 信封里的每件物品(附标签)",
+    "januaryKicker": "第 02 期 · 下一个信封",
+    "januaryTitle": "一月信封里有什么",
+    "januaryBody": "一封来自 Didem 和 Winnie 的信、一张明信片、两张 A6 贴纸、一份一月迷你日历，以及背面扫码收听的惊喜歌曲。",
+    "januaryAlt": "一月 Mail Club 第 02 期：明信片正反面、Didem 和 Winnie 的来信、两张贴纸、迷你日历和惊喜歌曲卡"
   },
   "pastLetters": {
     "eyebrow": "来自档案",
