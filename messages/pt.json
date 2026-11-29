@@ -131,7 +131,7 @@
     "increase": "Aumentar quantidade",
     "emptyCtaClub": "Ver o Snail Mail Club",
     "emptyCtaInstagram": "Seguir no Instagram",
-    "postageNote": "O preço é para o Canadá. No pagamento, o envio acrescenta CA$1 por folha para os EUA e CA$2 por folha para outros países."
+    "postageNote": "O envio é acrescentado no pagamento: CA$1 por folha no Canadá, CA$2 para os EUA, CA$3 para outros países."
   },
   "shop": {
     "eyebrow": "pequenos tesouros",
@@ -177,7 +177,7 @@
     "subtotal": "Subtotal",
     "cadBasisNote": "Todos os cálculos usam preços CAD do catálogo no servidor.",
     "estimateNote": "A moeda de visualização preferida é {currency}. Os valores em CAD não são uma cobrança local convertida.",
-    "checkoutFinalNote": "O pagamento é em CAD. O envio é grátis.",
+    "checkoutFinalNote": "O pagamento é em CAD.",
     "checkout": "Checkout",
     "continueCheckout": "Continuar para o pagamento",
     "shipping": "Envio",
@@ -661,7 +661,7 @@
   "shipping": {
     "title": "Envio",
     "intro": "Como e quando a sua correspondência viaja.",
-    "postage": "Os pacotes do Snail Mail Club incluem postagem padrão. As folhas de adesivos têm envio grátis no Canadá; acrescentam-se CA$1 por folha para os EUA e CA$2 por folha para outros países.",
+    "postage": "Os pacotes do Snail Mail Club incluem postagem padrão. Folhas de adesivos: CA$1 por folha no Canadá, CA$2 para os EUA, CA$3 para outros países.",
     "countries": "Enviamos para Canadá, Estados Unidos, Austrália, França, Alemanha e Turquia por correio comum, geralmente sem rastreamento.",
     "stickers": "As folhas de adesivos são postadas em até 5 dias úteis. Os envelopes do Clube saem nos primeiros 10 dias de cada mês; pedidos pagos até o dia 20 entram no envio do mês.",
     "timing": "Prazo habitual após o envio: Canadá 2–9 dias úteis, EUA 10–20 dias, Europa, Turquia e Austrália até 1 mês. Se nada chegar após 30 dias (45 fora do Canadá e dos EUA) ou chegar danificado, escreva-nos: reenviamos ou reembolsamos.",

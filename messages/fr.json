@@ -131,7 +131,7 @@
     "increase": "Augmenter la quantité",
     "emptyCtaClub": "Voir le Snail Mail Club",
     "emptyCtaInstagram": "Suivre sur Instagram",
-    "postageNote": "Le prix affiché est pour le Canada. Au paiement, l'envoi ajoute CA$1 par planche vers les États-Unis et CA$2 par planche vers les autres pays."
+    "postageNote": "L'affranchissement est ajouté au paiement : 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis, 3 $ CA vers les autres pays."
   },
   "shop": {
     "eyebrow": "petits trésors",
@@ -177,7 +177,7 @@
     "subtotal": "Sous-total",
     "cadBasisNote": "Tous les calculs du panier utilisent les prix CAD du serveur.",
     "estimateNote": "La devise d'affichage préférée est {currency}. Les montants en CAD ne sont pas un débit local converti.",
-    "checkoutFinalNote": "Le paiement est en CAD. La livraison est offerte.",
+    "checkoutFinalNote": "Le paiement est en CAD.",
     "checkout": "Payer",
     "continueCheckout": "Continuer vers le paiement",
     "shipping": "Livraison",
@@ -661,7 +661,7 @@
   "shipping": {
     "title": "Livraison",
     "intro": "Comment et quand votre courrier voyage.",
-    "postage": "Les forfaits Snail Mail Club incluent l'affranchissement standard. Les planches de stickers sont expédiées gratuitement au Canada ; 1 $ CA par planche est ajouté pour les États-Unis et 2 $ CA par planche pour les autres pays.",
+    "postage": "Les forfaits Snail Mail Club incluent l'affranchissement standard. Planches de stickers : 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis, 3 $ CA vers les autres pays.",
     "countries": "Nous expédions au Canada, aux États-Unis, en Australie, en France, en Allemagne et en Turquie par courrier standard, généralement sans suivi.",
     "stickers": "Les planches de stickers sont postées sous 5 jours ouvrables. Les enveloppes du Club partent pendant les 10 premiers jours du mois ; les commandes payées au plus tard le 20 rejoignent l'envoi du mois.",
     "timing": "Délai habituel après l'envoi : Canada 2 à 9 jours ouvrables, États-Unis 10 à 20 jours, Europe, Turquie et Australie jusqu'à 1 mois. Si rien n'est arrivé après 30 jours (45 hors Canada et États-Unis) ou si l'envoi est endommagé, écrivez-nous : nous renvoyons ou remboursons.",

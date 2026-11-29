@@ -62,11 +62,11 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
 ];
 
 /**
- * Extra postage per sticker sheet outside Canada (CAD cents), added as the
- * Checkout shipping line: Canada CA$6, USA CA$7, elsewhere CA$8 per sheet.
+ * Postage per sticker sheet (CAD cents), added as the Checkout shipping line:
+ * CA$1 a sheet in Canada, CA$2 to the USA, CA$3 elsewhere.
  */
 export const STICKER_POSTAGE_PER_SHEET_CAD_CENTS = {
-  canada: 0,
-  usa: 100,
-  international: 200,
+  canada: 100,
+  usa: 200,
+  international: 300,
 } as const;

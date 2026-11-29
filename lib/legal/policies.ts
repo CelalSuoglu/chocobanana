@@ -38,7 +38,7 @@ const shipping: Record<Lang, Omit<LegalDoc, "lang" | "updated">> = {
       ] },
       { heading: "Shipping costs", body: [
         "Snail Mail Club prices include standard postage.",
-        "Sticker sheets ship free within Canada. Postage of CA$1 per sheet to the USA and CA$2 per sheet to other countries is shown and added at checkout.",
+        "Sticker sheets: postage of CA$1 per sheet in Canada, CA$2 per sheet to the USA and CA$3 per sheet to other countries is shown and added at checkout.",
       ] },
       { heading: "Customs, duties and taxes", body: [
         "Orders sent outside Canada may be charged import taxes, duties or a postal handling fee by the destination country. We cannot calculate these in advance; they are paid by the recipient and are not included in our prices.",
@@ -76,7 +76,7 @@ const shipping: Record<Lang, Omit<LegalDoc, "lang" | "updated">> = {
       ] },
       { heading: "Gönderim ücreti", body: [
         "Snail Mail Club fiyatlarına standart posta dahildir.",
-        "Sticker sayfaları Kanada içinde ücretsizdir. ABD için sayfa başı CA$1, diğer ülkeler için sayfa başı CA$2 posta ücreti ödeme sırasında gösterilir ve eklenir.",
+        "Sticker sayfalarında Kanada için sayfa başı CA$1, ABD için sayfa başı CA$2, diğer ülkeler için sayfa başı CA$3 posta ücreti ödeme sırasında gösterilir ve eklenir.",
       ] },
       { heading: "Gümrük ve vergiler", body: [
         "Kanada dışına giden siparişlerde varış ülkesi ithalat vergisi, gümrük veya posta işlem ücreti alabilir. Bunları önceden hesaplayamayız; alıcı öder ve fiyatlarımıza dahil değildir.",
@@ -114,7 +114,7 @@ const shipping: Record<Lang, Omit<LegalDoc, "lang" | "updated">> = {
       ] },
       { heading: "Frais de livraison", body: [
         "Les forfaits Snail Mail Club incluent l'affranchissement standard.",
-        "Les planches de stickers sont livrées gratuitement au Canada. Un affranchissement de 1 $ CA par planche vers les États-Unis et de 2 $ CA vers les autres pays est affiché et ajouté au paiement.",
+        "Planches de stickers : un affranchissement de 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis et 3 $ CA vers les autres pays est affiché et ajouté au paiement.",
       ] },
       { heading: "Douane, droits et taxes", body: [
         "Hors du Canada, le pays de destination peut percevoir des taxes, droits ou frais de traitement. Nous ne pouvons pas les calculer à l'avance ; ils sont à la charge du destinataire et ne sont pas inclus dans nos prix.",
@@ -152,7 +152,7 @@ const shipping: Record<Lang, Omit<LegalDoc, "lang" | "updated">> = {
       ] },
       { heading: "Versandkosten", body: [
         "Snail Mail Club Preise enthalten Standardporto.",
-        "Stickerbögen werden innerhalb Kanadas kostenlos versandt. Porto von CA$1 pro Bogen in die USA und CA$2 pro Bogen in andere Länder wird beim Bezahlen angezeigt und hinzugefügt.",
+        "Stickerbögen: Porto von CA$1 pro Bogen in Kanada, CA$2 in die USA und CA$3 in andere Länder wird beim Bezahlen angezeigt und hinzugefügt.",
       ] },
       { heading: "Zoll und Einfuhrabgaben", body: [
         "Außerhalb Kanadas kann das Zielland Einfuhrumsatzsteuer, Zölle oder eine Postgebühr erheben. Diese können wir vorab nicht berechnen; sie trägt der Empfänger und sie sind nicht in unseren Preisen enthalten.",

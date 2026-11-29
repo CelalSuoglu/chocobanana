@@ -131,7 +131,7 @@
     "increase": "Adedi artır",
     "emptyCtaClub": "Snail Mail Club'a göz at",
     "emptyCtaInstagram": "Instagram'da takip et",
-    "postageNote": "Gösterilen fiyat Kanada içindir. Ödeme sırasında ABD için sayfa başı CA$1, diğer ülkeler için sayfa başı CA$2 posta ücreti eklenir."
+    "postageNote": "Posta ücreti ödeme sırasında eklenir: Kanada için sayfa başı CA$1, ABD için CA$2, diğer ülkeler için CA$3."
   },
   "shop": {
     "eyebrow": "küçük hazineler",
@@ -177,7 +177,7 @@
     "subtotal": "Ara toplam",
     "cadBasisNote": "Tüm sepet hesabı sunucudaki CAD katalog fiyatlarını kullanır.",
     "estimateNote": "Tercih edilen görüntüleme para birimi {currency}. CAD tutarlar dönüştürülmüş yerel tahsilat değildir.",
-    "checkoutFinalNote": "Ödeme yalnızca CAD olarak alınır. Kargo ücretsiz.",
+    "checkoutFinalNote": "Ödeme yalnızca CAD olarak alınır.",
     "checkout": "Ödeme",
     "continueCheckout": "Ödemeye devam et",
     "shipping": "Kargo",
@@ -661,7 +661,7 @@
   "shipping": {
     "title": "Kargo",
     "intro": "Postanın nasıl ve ne zaman yola çıktığı.",
-    "postage": "Snail Mail Club fiyatlarına standart posta dahildir. Sticker sayfaları Kanada içinde ücretsiz; ABD için sayfa başı CA$1, diğer ülkeler için sayfa başı CA$2 eklenir.",
+    "postage": "Snail Mail Club fiyatlarına standart posta dahildir. Sticker sayfaları: Kanada için sayfa başı CA$1, ABD için CA$2, diğer ülkeler için CA$3.",
     "countries": "Kanada, ABD, Avustralya, Fransa, Almanya ve Türkiye'ye standart mektup postasıyla, genellikle takip numarasız gönderiyoruz.",
     "stickers": "Sticker sayfaları 5 iş günü içinde postalanır. Kulüp zarfları her ayın ilk 10 gününde postalanır; ayın 20'sine kadar ödenen siparişler o ayın gönderimine katılır.",
     "timing": "Postalamadan sonra olağan süre: Kanada 2–9 iş günü, ABD 10–20 gün, Avrupa, Türkiye ve Avustralya 1 aya kadar. 30 gün içinde (Kanada ve ABD dışında 45) ulaşmazsa veya hasarlı gelirse bize yaz; yenisini göndeririz ya da iade ederiz.",

@@ -50,7 +50,7 @@ function en(): LegalDoc {
         heading: "Prices, taxes and duties",
         body: [
           "Prices are in Canadian dollars (CAD). Your card is charged in CAD; your bank may show a converted amount and may add its own fees.",
-          "Club package prices include standard postage. Sticker sheets ship free within Canada; postage of CA$1 per sheet to the USA and CA$2 per sheet to other countries is added at checkout.",
+          "Club package prices include standard postage. Sticker sheets: postage of CA$1 per sheet in Canada, CA$2 per sheet to the USA and CA$3 per sheet to other countries is added at checkout.",
           "Any sales tax that applies is shown at checkout before you pay. The total you see on the payment page is the total you are charged.",
           "For deliveries outside Canada, the destination country may charge import taxes, duties or handling fees on arrival. We cannot know these in advance; they are paid by the recipient and are not part of our price.",
         ],
@@ -149,7 +149,7 @@ function tr(): LegalDoc {
         heading: "Fiyatlar, vergiler ve gümrük",
         body: [
           "Fiyatlar Kanada doları (CAD) cinsindendir. Kartından CAD olarak çekilir; bankan dönüştürülmüş tutar gösterebilir ve kendi ücretini ekleyebilir.",
-          "Kulüp paketi fiyatlarına standart posta dahildir. Sticker sayfaları Kanada içinde ücretsiz gönderilir; ABD için sayfa başı CA$1, diğer ülkeler için sayfa başı CA$2 posta ücreti ödeme sırasında eklenir.",
+          "Kulüp paketi fiyatlarına standart posta dahildir. Sticker sayfalarında Kanada için sayfa başı CA$1, ABD için sayfa başı CA$2, diğer ülkeler için sayfa başı CA$3 posta ücreti ödeme sırasında eklenir.",
           "Geçerli bir satış vergisi varsa ödeme öncesinde gösterilir. Ödeme sayfasında gördüğün toplam, çekilecek toplamdır.",
           "Kanada dışındaki teslimatlarda varış ülkesi ithalat vergisi, gümrük veya işlem ücreti alabilir. Bunları önceden bilemeyiz; alıcı tarafından ödenir ve fiyatımıza dahil değildir.",
         ],
@@ -248,7 +248,7 @@ function fr(): LegalDoc {
         heading: "Prix, taxes et droits",
         body: [
           "Les prix sont en dollars canadiens (CAD). Votre carte est débitée en CAD ; votre banque peut afficher un montant converti et ajouter ses propres frais.",
-          "Les forfaits du Club incluent l'affranchissement standard. Les planches de stickers sont expédiées gratuitement au Canada ; un affranchissement de 1 $ CA par planche vers les États-Unis et de 2 $ CA par planche vers les autres pays est ajouté au paiement.",
+          "Les forfaits du Club incluent l'affranchissement standard. Planches de stickers : un affranchissement de 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis et 3 $ CA vers les autres pays est ajouté au paiement.",
           "Toute taxe de vente applicable est affichée avant le paiement. Le total affiché sur la page de paiement est le montant débité.",
           "Pour les livraisons hors du Canada, le pays de destination peut percevoir des taxes à l'importation, des droits de douane ou des frais de traitement à l'arrivée. Nous ne pouvons pas les connaître à l'avance ; ils sont à la charge du destinataire et ne font pas partie de notre prix.",
         ],
@@ -347,7 +347,7 @@ function de(): LegalDoc {
         heading: "Preise, Steuern und Zölle",
         body: [
           "Die Preise sind in kanadischen Dollar (CAD). Deine Karte wird in CAD belastet; deine Bank kann einen umgerechneten Betrag anzeigen und eigene Gebühren berechnen.",
-          "Club-Pakete enthalten Standardporto. Stickerbögen werden innerhalb Kanadas kostenlos versandt; Porto von CA$1 pro Bogen in die USA und CA$2 pro Bogen in andere Länder wird beim Bezahlen hinzugefügt.",
+          "Club-Pakete enthalten Standardporto. Stickerbögen: Porto von CA$1 pro Bogen in Kanada, CA$2 in die USA und CA$3 in andere Länder wird beim Bezahlen hinzugefügt.",
           "Eine anfallende Umsatzsteuer wird vor der Zahlung angezeigt. Der Gesamtbetrag auf der Zahlungsseite ist der abgebuchte Betrag.",
           "Bei Lieferungen außerhalb Kanadas kann das Zielland Einfuhrumsatzsteuer, Zölle oder Bearbeitungsgebühren bei Ankunft erheben. Diese können wir vorab nicht kennen; sie trägt der Empfänger und sie sind nicht Teil unseres Preises.",
         ],

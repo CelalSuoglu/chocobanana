@@ -131,7 +131,7 @@
     "increase": "Aumentar cantidad",
     "emptyCtaClub": "Ver el Snail Mail Club",
     "emptyCtaInstagram": "Seguir en Instagram",
-    "postageNote": "El precio es para Canadá. Al pagar se suma CA$1 de envío por hoja a EE. UU. y CA$2 por hoja a otros países."
+    "postageNote": "El envío se suma al pagar: CA$1 por hoja en Canadá, CA$2 a EE. UU., CA$3 a otros países."
   },
   "shop": {
     "eyebrow": "pequeños tesoros",
@@ -177,7 +177,7 @@
     "subtotal": "Subtotal",
     "cadBasisNote": "Todos los cálculos del carrito usan precios CAD del servidor.",
     "estimateNote": "La moneda de visualización preferida es {currency}. Los importes en CAD no son un cargo local convertido.",
-    "checkoutFinalNote": "El pago es en CAD. El envío es gratis.",
+    "checkoutFinalNote": "El pago es en CAD.",
     "checkout": "Pagar",
     "continueCheckout": "Continuar al pago",
     "shipping": "Envío",
@@ -661,7 +661,7 @@
   "shipping": {
     "title": "Envío",
     "intro": "Cómo y cuándo viaja tu correo.",
-    "postage": "Los paquetes del Snail Mail Club incluyen franqueo estándar. Las hojas de stickers se envían gratis en Canadá; se añaden CA$1 por hoja a EE. UU. y CA$2 por hoja a otros países.",
+    "postage": "Los paquetes del Snail Mail Club incluyen franqueo estándar. Hojas de stickers: CA$1 por hoja en Canadá, CA$2 a EE. UU., CA$3 a otros países.",
     "countries": "Enviamos a Canadá, Estados Unidos, Australia, Francia, Alemania y Turquía por correo ordinario, normalmente sin seguimiento.",
     "stickers": "Las hojas de stickers se envían en 5 días hábiles. Los sobres del Club salen en los primeros 10 días de cada mes; los pedidos pagados hasta el día 20 entran en el envío de ese mes.",
     "timing": "Plazo habitual tras el envío: Canadá 2–9 días hábiles, EE. UU. 10–20 días, Europa, Turquía y Australia hasta 1 mes. Si no ha llegado tras 30 días (45 fuera de Canadá y EE. UU.) o llega dañado, escríbenos y lo reenviamos o reembolsamos.",

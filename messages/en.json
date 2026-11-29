@@ -131,7 +131,7 @@
     "increase": "Increase quantity",
     "emptyCtaClub": "See the Snail Mail Club",
     "emptyCtaInstagram": "Follow on Instagram",
-    "postageNote": "Price shown is for Canada. Postage adds CA$1 per sheet to the USA and CA$2 per sheet to other countries at checkout."
+    "postageNote": "Postage is added at checkout: CA$1 per sheet in Canada, CA$2 to the USA, CA$3 to other countries."
   },
   "shop": {
     "eyebrow": "little treasures",
@@ -661,7 +661,7 @@
   "shipping": {
     "title": "Shipping",
     "intro": "How and when your mail travels.",
-    "postage": "Snail Mail Club prices include standard postage. Sticker sheets ship free in Canada; CA$1 per sheet is added for the USA and CA$2 per sheet for other countries.",
+    "postage": "Snail Mail Club prices include standard postage. Sticker sheets: CA$1 per sheet in Canada, CA$2 per sheet to the USA, CA$3 per sheet to other countries.",
     "countries": "We ship to Canada, the United States, Australia, France, Germany and Türkiye by standard letter mail, usually without tracking.",
     "stickers": "Sticker sheets are mailed within 5 business days. Club envelopes are mailed during the first 10 days of each month; orders paid by the 20th join that month's mailing.",
     "timing": "Usual delivery after mailing: Canada 2–9 business days, USA 10–20 days, Europe, Türkiye and Australia up to 1 month. If something hasn't arrived after 30 days (45 outside Canada and the USA) or arrives damaged, write to us and we'll resend or refund.",
