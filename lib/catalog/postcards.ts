@@ -11,7 +11,10 @@ export const postcardListings: readonly StickerSheetListing[] = [
     descriptionEn:
       "Three little fairy cats put the finishing touches on a pastel birthday cake with pink bows, tiny flowers, and a single candle. A sweet birthday surprise for a cat lover.\n\nIncludes one printed 4 × 6 inch postcard. The back has space for a handwritten message, three address lines, and a spot for a stamp.",
     amountCadCents: 400,
-    imageSrc: "/postcards/make-a-wish-postcard.jpg",
-    moreImages: ["/postcards/make-a-wish-postcard-2.jpg"],
+    imageSrc: "/postcards/make-a-wish-postcard-cover.jpg",
+    moreImages: [
+      "/postcards/make-a-wish-postcard.jpg",
+      "/postcards/make-a-wish-postcard-2.jpg",
+    ],
   },
 ];
