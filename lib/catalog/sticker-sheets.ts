@@ -64,7 +64,7 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
     nameEn: "Little Bouquets Sticker Sheet",
     descriptionEn:
       "Eight little flower bouquets: daisies, roses, lavender, peonies, poppies, tulips, sunflowers and forget-me-nots, wrapped in striped, checked and dotted paper on a sparkly pink sheet.",
-    amountCadCents: 1400,
+    amountCadCents: 600,
     imageSrc: "/stickers/little-bouquets-sticker-sheet.jpg",
     moreImages: ["/stickers/little-bouquets-sticker-sheet-2.jpg"],
   },
@@ -91,7 +91,7 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
     nameEn: "Mystery Sticker Bag",
     descriptionEn:
       "Each bag includes 3 surprise sticker sheets + little extras. The photo shows just a few of the designs you might receive!",
-    amountCadCents: 600,
+    amountCadCents: 1400,
     imageSrc: "/stickers/mystery-sticker-bag.jpg",
   },
 ];
