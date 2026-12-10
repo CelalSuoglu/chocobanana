@@ -59,6 +59,38 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
     imageSrc: "/stickers/little-bit-of-everything-sticker-sheet.jpg",
     moreImages: ["/stickers/little-bit-of-everything-sticker-sheet-2.jpg"],
   },
+  {
+    id: "little-bouquets-sticker-sheet",
+    nameEn: "Little Bouquets Sticker Sheet",
+    descriptionEn:
+      "Eight little flower bouquets: daisies, roses, lavender, peonies, poppies, tulips, sunflowers and forget-me-nots, wrapped in striped, checked and dotted paper on a sparkly pink sheet.",
+    amountCadCents: 1400,
+    imageSrc: "/stickers/little-bouquets-sticker-sheet.jpg",
+  },
+  {
+    id: "binder-clips-washi-sticker-sheet",
+    nameEn: "Binder Clips & Washi Sticker Sheet",
+    descriptionEn:
+      "Patterned binder clips, bulldog clips and washi tape strips in checks, stripes and polka dots on a lilac grid sheet.",
+    amountCadCents: 600,
+    imageSrc: "/stickers/binder-clips-washi-sticker-sheet.jpg",
+  },
+  {
+    id: "photo-booth-memories-sticker-sheet",
+    nameEn: "Photo Booth Memories Sticker Sheet",
+    descriptionEn:
+      "A photo booth strip of two best friends, a pink camera, washi tapes, a gingham bow, paper clips, a heart clip and tiny doodles on a green sheet.",
+    amountCadCents: 600,
+    imageSrc: "/stickers/photo-booth-memories-sticker-sheet.jpg",
+  },
+  {
+    id: "mystery-sticker-bag",
+    nameEn: "Mystery Sticker Bag",
+    descriptionEn:
+      "Each bag includes 3 surprise sticker sheets + little extras. The photo shows just a few of the designs you might receive!",
+    amountCadCents: 600,
+    imageSrc: "/stickers/mystery-sticker-bag.jpg",
+  },
 ];
 
 /**
