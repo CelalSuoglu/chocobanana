@@ -46,6 +46,15 @@ export default async function HomePage({
       body: dict.home.stickerSectionBody,
       cta: dict.home.stickerSectionCta,
     },
+    {
+      href: hrefFor(raw, "/postcards"),
+      kind: "stickers" as const,
+      photoSrc: "/postcards/home-postcards.jpg" as string | undefined,
+      photoAlt: dict.postcards.title,
+      title: dict.home.postcardSectionTitle,
+      body: dict.home.postcardSectionBody,
+      cta: dict.home.postcardSectionCta,
+    },
   ];
 
   return (
@@ -76,7 +85,7 @@ export default async function HomePage({
       </section>
 
       <section className="section-pad border-t border-line py-14 md:py-20">
-        <ul className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10">
+        <ul className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3 md:gap-8">
           {doors.map((door) => (
             <li key={door.href}>
               <Link href={door.href} className="home-door group block">
