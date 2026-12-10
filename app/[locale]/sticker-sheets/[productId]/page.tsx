@@ -28,7 +28,7 @@ export async function generateMetadata({
   const { locale: raw, productId } = await params;
   if (!isLocale(raw)) return {};
   const product = getCatalogProduct(productId);
-  if (!product || product.family !== "sticker") return {};
+  if (!product || product.family !== "sticker" || product.section === "postcard") return {};
   return { title: product.nameEn };
 }
 
@@ -38,7 +38,7 @@ export default async function StickerSheetProductPage({
   const { locale: raw, productId } = await params;
   if (!isLocale(raw)) notFound();
   const product = getCatalogProduct(productId);
-  if (!product || product.family !== "sticker" || !product.purchasable) {
+  if (!product || product.family !== "sticker" || product.section === "postcard" || !product.purchasable) {
     notFound();
   }
 

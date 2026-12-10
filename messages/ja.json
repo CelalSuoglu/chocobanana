@@ -7,6 +7,7 @@
     "home": "ホーム",
     "shop": "ショップ",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "ポストカード",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "メールクラブ",
     "pastLetters": "これまでの手紙",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Instagramをフォロー",
     "postageNote": "送料はお会計時に加算されます：カナダは1シートにつきCA$1、アメリカはCA$2、その他の国はCA$3。"
   },
+  "postcards": {
+    "title": "ポストカード",
+    "intro": "書いて送ったり飾ったりできる4×6インチの印刷ポストカード。",
+    "postageNote": "送料はお会計時に加算されます：カナダ国内は1枚CA$1、アメリカはCA$2、その他の国はCA$3。",
+    "empty": "新しいポストカードを準備中です。"
+  },
   "shop": {
     "eyebrow": "小さな宝物",
     "title": "ショップ",
@@ -212,7 +219,8 @@
     "joinNote": "アカウントを作ると、ウェルカム割引が使えます。",
     "exploreClub": "クラブを見る",
     "addedToast": "バッグに追加しました 💛",
-    "bagCount": "バッグ、{count}点"
+    "bagCount": "バッグ、{count}点",
+    "linePostcard": "ポストカード"
   },
   "mailClub": {
     "eyebrow": "毎月一通の手紙",

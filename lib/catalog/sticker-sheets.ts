@@ -66,6 +66,7 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
       "Eight little flower bouquets: daisies, roses, lavender, peonies, poppies, tulips, sunflowers and forget-me-nots, wrapped in striped, checked and dotted paper on a sparkly pink sheet.",
     amountCadCents: 1400,
     imageSrc: "/stickers/little-bouquets-sticker-sheet.jpg",
+    moreImages: ["/stickers/little-bouquets-sticker-sheet-2.jpg"],
   },
   {
     id: "binder-clips-washi-sticker-sheet",
@@ -74,6 +75,7 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
       "Patterned binder clips, bulldog clips and washi tape strips in checks, stripes and polka dots on a lilac grid sheet.",
     amountCadCents: 600,
     imageSrc: "/stickers/binder-clips-washi-sticker-sheet.jpg",
+    moreImages: ["/stickers/binder-clips-washi-sticker-sheet-2.jpg"],
   },
   {
     id: "photo-booth-memories-sticker-sheet",
@@ -82,6 +84,7 @@ export const stickerSheetListings: readonly StickerSheetListing[] = [
       "A photo booth strip of two best friends, a pink camera, washi tapes, a gingham bow, paper clips, a heart clip and tiny doodles on a green sheet.",
     amountCadCents: 600,
     imageSrc: "/stickers/photo-booth-memories-sticker-sheet.jpg",
+    moreImages: ["/stickers/photo-booth-memories-sticker-sheet-2.jpg"],
   },
   {
     id: "mystery-sticker-bag",

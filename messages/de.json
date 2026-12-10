@@ -7,6 +7,7 @@
     "home": "Start",
     "shop": "Shop",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Postkarten",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Frühere Briefe",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Auf Instagram folgen",
     "postageNote": "Porto wird an der Kasse hinzugefügt: CA$1 pro Bogen in Kanada, CA$2 in die USA, CA$3 in andere Länder."
   },
+  "postcards": {
+    "title": "Postkarten",
+    "intro": "Gedruckte Postkarten im Format 4 × 6 Zoll zum Schreiben, Verschicken oder Aufbewahren.",
+    "postageNote": "Das Porto wird an der Kasse berechnet: 1 CA$ pro Postkarte in Kanada, 2 CA$ in die USA, 3 CA$ in andere Länder.",
+    "empty": "Neue Postkarten folgen bald."
+  },
   "shop": {
     "eyebrow": "kleine schätze",
     "title": "Shop",
@@ -212,7 +219,8 @@
     "joinNote": "Erstelle ein Konto, um deinen Willkommensrabatt zu nutzen.",
     "exploreClub": "Den Club entdecken",
     "addedToast": "In deine Tasche gelegt 💛",
-    "bagCount": "Tasche, {count} Artikel"
+    "bagCount": "Tasche, {count} Artikel",
+    "linePostcard": "Postkarte"
   },
   "mailClub": {
     "eyebrow": "ein Brief im Monat",

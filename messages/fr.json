@@ -7,6 +7,7 @@
     "home": "Accueil",
     "shop": "Boutique",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Cartes postales",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Lettres passées",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Suivre sur Instagram",
     "postageNote": "L'affranchissement est ajouté au paiement : 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis, 3 $ CA vers les autres pays."
   },
+  "postcards": {
+    "title": "Cartes postales",
+    "intro": "Cartes postales imprimées de 4 × 6 po à écrire, envoyer ou garder.",
+    "postageNote": "Les frais de port sont ajoutés au paiement : 1 $ CA par carte au Canada, 2 $ CA vers les États-Unis, 3 $ CA vers les autres pays.",
+    "empty": "De nouvelles cartes postales arrivent bientôt."
+  },
   "shop": {
     "eyebrow": "petits trésors",
     "title": "Boutique",
@@ -212,7 +219,8 @@
     "joinNote": "Créez un compte pour utiliser votre réduction de bienvenue.",
     "exploreClub": "Explorer le club",
     "addedToast": "Ajouté à votre sac 💛",
-    "bagCount": "Sac, {count} articles"
+    "bagCount": "Sac, {count} articles",
+    "linePostcard": "Carte postale"
   },
   "mailClub": {
     "eyebrow": "une lettre par mois",

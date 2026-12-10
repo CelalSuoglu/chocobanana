@@ -270,13 +270,17 @@ export function CartPageClient({
           const productHref =
             product.family === "snail_mail"
               ? hrefFor(locale, "/snail-mail-club")
-              : product.family === "sticker"
+              : product.section === "postcard"
+                ? hrefFor(locale, `/postcards/${product.id}`)
+                : product.family === "sticker"
                 ? hrefFor(locale, `/sticker-sheets/${product.id}`)
                 : hrefFor(locale, `/shop/${product.id}`);
           const lineKind =
             product.family === "snail_mail"
               ? dict.cart.lineClub
-              : product.family === "sticker"
+              : product.section === "postcard"
+                ? dict.cart.linePostcard
+                : product.family === "sticker"
                 ? dict.cart.lineSticker
                 : dict.cart.lineShop;
 

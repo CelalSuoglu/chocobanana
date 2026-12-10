@@ -7,6 +7,7 @@
     "home": "Inicio",
     "shop": "Tienda",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Postales",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Cartas anteriores",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Seguir en Instagram",
     "postageNote": "El envío se suma al pagar: CA$1 por hoja en Canadá, CA$2 a EE. UU., CA$3 a otros países."
   },
+  "postcards": {
+    "title": "Postales",
+    "intro": "Postales impresas de 4 × 6 pulgadas para escribir, enviar o guardar.",
+    "postageNote": "El envío se añade al pagar: CA$1 por postal en Canadá, CA$2 a EE. UU., CA$3 a otros países.",
+    "empty": "Pronto llegarán nuevas postales."
+  },
   "shop": {
     "eyebrow": "pequeños tesoros",
     "title": "Tienda",
@@ -212,7 +219,8 @@
     "joinNote": "Crea una cuenta para usar tu descuento de bienvenida.",
     "exploreClub": "Explorar el club",
     "addedToast": "Añadido a tu bolsa 💛",
-    "bagCount": "Bolsa, {count} artículos"
+    "bagCount": "Bolsa, {count} artículos",
+    "linePostcard": "Postal"
   },
   "mailClub": {
     "eyebrow": "una carta al mes",

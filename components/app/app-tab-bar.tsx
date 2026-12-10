@@ -69,7 +69,7 @@ export function AppTabBar({ locale, signedIn, labels }: AppTabBarProps) {
 
   const tabs: { id: TabId; href: string; match: string[] }[] = [
     { id: "home", href: hrefFor(locale, ""), match: [""] },
-    { id: "stickers", href: hrefFor(locale, "/sticker-sheets"), match: ["/sticker-sheets", "/shop"] },
+    { id: "stickers", href: hrefFor(locale, "/sticker-sheets"), match: ["/sticker-sheets", "/postcards", "/shop"] },
     { id: "club", href: hrefFor(locale, "/snail-mail-club"), match: ["/snail-mail-club", "/mail-club", "/past-letters"] },
     { id: "cart", href: hrefFor(locale, "/cart"), match: ["/cart", "/checkout"] },
     {

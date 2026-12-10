@@ -7,6 +7,7 @@
     "home": "Ana sayfa",
     "shop": "Mağaza",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Kartpostallar",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Geçmiş Mektuplar",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Instagram'da takip et",
     "postageNote": "Posta ücreti ödeme sırasında eklenir: Kanada için sayfa başı CA$1, ABD için CA$2, diğer ülkeler için CA$3."
   },
+  "postcards": {
+    "title": "Kartpostallar",
+    "intro": "Yazıp gönderebileceğin ya da saklayabileceğin 4 × 6 inç baskı kartpostallar.",
+    "postageNote": "Kargo ödeme sırasında eklenir: Kanada içi kartpostal başına CA$1, ABD için CA$2, diğer ülkeler için CA$3.",
+    "empty": "Yeni kartpostallar yakında geliyor."
+  },
   "shop": {
     "eyebrow": "küçük hazineler",
     "title": "Mağaza",
@@ -212,7 +219,8 @@
     "joinNote": "Hoş geldin indirimi için hesap oluştur.",
     "exploreClub": "Kulübü keşfet",
     "addedToast": "Çantana eklendi 💛",
-    "bagCount": "Çanta, {count} ürün"
+    "bagCount": "Çanta, {count} ürün",
+    "linePostcard": "Kartpostal"
   },
   "mailClub": {
     "eyebrow": "ayda bir mektup",

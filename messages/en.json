@@ -7,6 +7,7 @@
     "home": "Home",
     "shop": "Shop",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Postcards",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Past Letters",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Follow on Instagram",
     "postageNote": "Postage is added at checkout: CA$1 per sheet in Canada, CA$2 to the USA, CA$3 to other countries."
   },
+  "postcards": {
+    "title": "Postcards",
+    "intro": "Printed 4 × 6 inch postcards to write, mail or keep.",
+    "postageNote": "Postage is added at checkout: CA$1 per postcard in Canada, CA$2 to the USA, CA$3 to other countries.",
+    "empty": "New postcards are coming soon."
+  },
   "shop": {
     "eyebrow": "little treasures",
     "title": "Shop",
@@ -212,7 +219,8 @@
     "joinNote": "Create an account to enjoy your welcome discount.",
     "exploreClub": "Explore the club",
     "addedToast": "Added to your bag 💛",
-    "bagCount": "Bag, {count} items"
+    "bagCount": "Bag, {count} items",
+    "linePostcard": "Postcard"
   },
   "mailClub": {
     "eyebrow": "a letter a month",

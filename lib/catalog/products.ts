@@ -10,6 +10,7 @@ import {
   type SnailMailTerm,
 } from "@/lib/catalog/snail-mail";
 import { stickerSheetListings } from "@/lib/catalog/sticker-sheets";
+import { postcardListings } from "@/lib/catalog/postcards";
 import { CLUB_ISSUES, issueMonthLabel, issueStartKey } from "@/lib/catalog/club-issues";
 
 /**
@@ -61,6 +62,11 @@ export type CatalogProduct = {
    * stationery — other one-time shop goods
    */
   family: "sticker" | "snail_mail" | "stationery";
+  /**
+   * Storefront section for one-time paper goods that ship like sticker
+   * sheets (family "sticker"): "postcard" items live under /postcards.
+   */
+  section?: "sticker" | "postcard";
   /** Prepaid Snail Mail Club package. Price comes only from the CAD table. */
   snailMail?: {
     termMonths: SnailMailTerm;
@@ -117,6 +123,24 @@ const stationeryProducts: CatalogProduct[] = [
   },
 ];
 
+const paperProduct = (section: "sticker" | "postcard") =>
+  (sheet: (typeof stickerSheetListings)[number]): CatalogProduct => ({
+    id: sheet.id,
+    nameEn: sheet.nameEn,
+    descriptionEn: sheet.descriptionEn,
+    kind: "one_time",
+    amountCadCents: sheet.amountCadCents,
+    currency: baseCurrency,
+    imageSrc: sheet.imageSrc,
+    moreImages: sheet.moreImages,
+    purchasable: true,
+    cartEligible: true,
+    family: "sticker",
+    section,
+  });
+
+const postcardProducts: CatalogProduct[] = postcardListings.map(paperProduct("postcard"));
+
 const stickerProducts: CatalogProduct[] = stickerSheetListings.map((sheet) => ({
   id: sheet.id,
   nameEn: sheet.nameEn,
@@ -129,6 +153,7 @@ const stickerProducts: CatalogProduct[] = stickerSheetListings.map((sheet) => ({
   purchasable: true,
   cartEligible: true,
   family: "sticker" as const,
+  section: "sticker" as const,
 }));
 
 /** Packages with no fixed start (older carts) plus one set per club issue. */
@@ -158,6 +183,7 @@ const snailMailProducts: CatalogProduct[] = snailMailStarts.flatMap((start) =>
 export const catalogProducts: readonly CatalogProduct[] = [
   ...stationeryProducts,
   ...stickerProducts,
+  ...postcardProducts,
   ...snailMailProducts,
 ];
 
@@ -180,8 +206,19 @@ export function getCartEligibleProducts(): CatalogProduct[] {
 
 export function getStickerSheetProducts(): CatalogProduct[] {
   return catalogProducts.filter(
-    (product) => product.purchasable && product.family === "sticker",
+    (product) =>
+      product.purchasable && product.family === "sticker" && product.section !== "postcard",
   );
+}
+
+export function getPostcardProducts(): CatalogProduct[] {
+  return catalogProducts.filter(
+    (product) => product.purchasable && product.section === "postcard",
+  );
+}
+
+export function isPostcard(product: CatalogProduct): boolean {
+  return product.section === "postcard";
 }
 
 /** 10% reward codes apply to one-time sticker sheets, club packages, and shop goods. */

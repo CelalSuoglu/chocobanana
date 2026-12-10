@@ -7,6 +7,7 @@
     "home": "首页",
     "shop": "商店",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "明信片",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "邮件俱乐部",
     "pastLetters": "往期信函",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "关注 Instagram",
     "postageNote": "邮费在结账时加收：加拿大每张 CA$1，美国 CA$2，其他国家 CA$3。"
   },
+  "postcards": {
+    "title": "明信片",
+    "intro": "可书写、寄出或收藏的 4 × 6 英寸印刷明信片。",
+    "postageNote": "运费在结账时添加：加拿大境内每张 CA$1，美国 CA$2，其他国家 CA$3。",
+    "empty": "新的明信片即将上架。"
+  },
   "shop": {
     "eyebrow": "小小宝藏",
     "title": "商店",
@@ -212,7 +219,8 @@
     "joinNote": "创建账户即可使用欢迎折扣。",
     "exploreClub": "看看俱乐部",
     "addedToast": "已放入袋子 💛",
-    "bagCount": "袋子，{count} 件"
+    "bagCount": "袋子，{count} 件",
+    "linePostcard": "明信片"
   },
   "mailClub": {
     "eyebrow": "每月一封信",

@@ -7,6 +7,7 @@
     "home": "Home",
     "shop": "Negozio",
     "stickerSheets": "Sticker Sheets",
+    "postcards": "Cartoline",
     "snailMailClub": "Snail Mail Club",
     "mailClub": "Mail Club",
     "pastLetters": "Lettere passate",
@@ -133,6 +134,12 @@
     "emptyCtaInstagram": "Seguici su Instagram",
     "postageNote": "La spedizione si aggiunge al pagamento: CA$1 a foglio in Canada, CA$2 per gli USA, CA$3 per gli altri paesi."
   },
+  "postcards": {
+    "title": "Cartoline",
+    "intro": "Cartoline stampate da 4 × 6 pollici da scrivere, spedire o conservare.",
+    "postageNote": "La spedizione si aggiunge al pagamento: CA$1 per cartolina in Canada, CA$2 verso gli USA, CA$3 verso altri paesi.",
+    "empty": "Nuove cartoline in arrivo."
+  },
   "shop": {
     "eyebrow": "piccoli tesori",
     "title": "Negozio",
@@ -212,7 +219,8 @@
     "joinNote": "Crea un account per usare lo sconto di benvenuto.",
     "exploreClub": "Esplora il club",
     "addedToast": "Aggiunto alla borsa 💛",
-    "bagCount": "Borsa, {count} articoli"
+    "bagCount": "Borsa, {count} articoli",
+    "linePostcard": "Cartolina"
   },
   "mailClub": {
     "eyebrow": "una lettera al mese",

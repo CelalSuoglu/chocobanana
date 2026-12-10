@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 export type NavItemId =
   | "home"
   | "stickerSheets"
+  | "postcards"
   | "snailMailClub"
   | "shop"
   | "pastLetters"
@@ -19,6 +20,7 @@ export type NavItem = {
 /** Primary storefront menu (header). Shop stays at /shop for stationery that is not a sticker sheet. */
 export const primaryNavItems: readonly NavItem[] = [
   { id: "stickerSheets", path: "/sticker-sheets" },
+  { id: "postcards", path: "/postcards" },
   { id: "snailMailClub", path: "/snail-mail-club" },
   { id: "about", path: "/about" },
 ] as const;
@@ -41,6 +43,8 @@ export function labelForNav(dict: Dictionary, id: NavItemId): string {
       return dict.nav.shop;
     case "stickerSheets":
       return dict.nav.stickerSheets;
+    case "postcards":
+      return dict.nav.postcards;
     case "snailMailClub":
       return dict.nav.snailMailClub;
     case "pastLetters":
