@@ -11,6 +11,8 @@ type StickerAddToCartProps = {
   quantityLabel: string;
   decreaseLabel: string;
   increaseLabel: string;
+  /** Most pieces one order can take (stock left). */
+  max?: number;
 };
 
 export function StickerAddToCart({
@@ -20,6 +22,7 @@ export function StickerAddToCart({
   quantityLabel,
   decreaseLabel,
   increaseLabel,
+  max = 99,
 }: StickerAddToCartProps) {
   const { addItem } = useCart();
   const toast = useToast();
@@ -43,7 +46,7 @@ export function StickerAddToCart({
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center text-lg text-chocolate"
           aria-label={increaseLabel}
-          onClick={() => setQuantity((current) => Math.min(99, current + 1))}
+          onClick={() => setQuantity((current) => Math.min(max, current + 1))}
         >
           +
         </button>

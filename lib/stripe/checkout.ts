@@ -237,6 +237,13 @@ export async function createCheckoutSession(options: {
         status: 400,
       };
     }
+    if (product.stockLeft !== undefined && item.quantity > product.stockLeft) {
+      return {
+        ok: false,
+        error: `Only ${product.stockLeft} left of ${product.nameEn}. Please lower the quantity in your cart.`,
+        status: 409,
+      };
+    }
     lineProducts.push({ product, quantity: item.quantity });
   }
 

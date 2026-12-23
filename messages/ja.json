@@ -135,7 +135,8 @@
     "increase": "数量を増やす",
     "emptyCtaClub": "Snail Mail Clubを見る",
     "emptyCtaInstagram": "Instagramをフォロー",
-    "postageNote": "送料はお会計時に加算されます：カナダは1シートにつきCA$1、アメリカはCA$2、その他の国はCA$3。"
+    "postageNote": "送料はお会計時に加算されます：カナダは1シートにつきCA$1、アメリカはCA$2、その他の国はCA$3。",
+    "onlyLeft": "残り{n}点"
   },
   "postcards": {
     "title": "ポストカード",

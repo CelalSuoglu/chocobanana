@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getCatalogProduct } from "@/lib/catalog/products";
+import { getCatalogProduct, maxOrderQuantity } from "@/lib/catalog/products";
 import {
   cartItemCount,
   cartStorageKey,
@@ -30,9 +30,12 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 function purchasableLines(lines: CartLine[]): CartLine[] {
-  return normalizeCart(lines).filter((line) => {
+  return normalizeCart(lines).flatMap((line) => {
     const product = getCatalogProduct(line.productId);
-    return Boolean(product?.purchasable && product.cartEligible);
+    if (!product?.purchasable || !product.cartEligible) return [];
+    // Never more than the pieces left.
+    const quantity = Math.min(line.quantity, maxOrderQuantity(product));
+    return quantity > 0 ? [{ ...line, quantity }] : [];
   });
 }
 
@@ -79,7 +82,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (quantity <= 0) {
         return current.filter((line) => line.productId !== productId);
       }
-      return normalizeCart(
+      return purchasableLines(
         current.map((line) =>
           line.productId === productId ? { ...line, quantity } : line,
         ),

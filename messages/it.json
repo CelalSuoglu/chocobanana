@@ -135,7 +135,8 @@
     "increase": "Aumenta quantità",
     "emptyCtaClub": "Scopri lo Snail Mail Club",
     "emptyCtaInstagram": "Seguici su Instagram",
-    "postageNote": "La spedizione si aggiunge al pagamento: CA$1 a foglio in Canada, CA$2 per gli USA, CA$3 per gli altri paesi."
+    "postageNote": "La spedizione si aggiunge al pagamento: CA$1 a foglio in Canada, CA$2 per gli USA, CA$3 per gli altri paesi.",
+    "onlyLeft": "Solo {n} rimasti"
   },
   "postcards": {
     "title": "Cartoline",

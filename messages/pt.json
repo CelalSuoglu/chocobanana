@@ -135,7 +135,8 @@
     "increase": "Aumentar quantidade",
     "emptyCtaClub": "Ver o Snail Mail Club",
     "emptyCtaInstagram": "Seguir no Instagram",
-    "postageNote": "O envio é acrescentado no pagamento: CA$1 por folha no Canadá, CA$2 para os EUA, CA$3 para outros países."
+    "postageNote": "O envio é acrescentado no pagamento: CA$1 por folha no Canadá, CA$2 para os EUA, CA$3 para outros países.",
+    "onlyLeft": "Só restam {n}"
   },
   "postcards": {
     "title": "Postais",

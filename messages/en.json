@@ -135,7 +135,8 @@
     "increase": "Increase quantity",
     "emptyCtaClub": "See the Snail Mail Club",
     "emptyCtaInstagram": "Follow on Instagram",
-    "postageNote": "Postage is added at checkout: CA$1 per sheet in Canada, CA$2 to the USA, CA$3 to other countries."
+    "postageNote": "Postage is added at checkout: CA$1 per sheet in Canada, CA$2 to the USA, CA$3 to other countries.",
+    "onlyLeft": "Only {n} left"
   },
   "postcards": {
     "title": "Postcards",

@@ -99,7 +99,14 @@ export default async function StickerSheetsPage({
                   <h2 className="font-serif text-xl text-chocolate">
                     <Link href={hrefFor(raw, `/sticker-sheets/${product.id}`)}>{product.nameEn}</Link>
                   </h2>
-                  <p className="mt-1 font-serif text-lg text-chocolate">{priced.primary}</p>
+                  <p className="mt-1 font-serif text-lg text-chocolate">
+                    {priced.primary}
+                    {product.stockLeft !== undefined ? (
+                      <span className="ms-2 inline-block rounded-full bg-pink/25 px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-pink-deep">
+                        {dict.stickerSheets.onlyLeft.replace("{n}", String(product.stockLeft))}
+                      </span>
+                    ) : null}
+                  </p>
                   <p className="mt-1 text-xs leading-relaxed text-chocolate-soft">
                     {dict.stickerSheets.postageNote}
                   </p>

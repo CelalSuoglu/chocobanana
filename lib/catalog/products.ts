@@ -50,6 +50,8 @@ export type CatalogProduct = {
   imageSrc: string;
   /** Extra photos for the product gallery. */
   moreImages?: string[];
+  /** Pieces left (hand-set). Caps the quantity per order. */
+  stockLeft?: number;
   /** Only for kind === "subscription" */
   interval?: "month";
   /** Offered in checkout when payments mode allows */
@@ -133,6 +135,7 @@ const paperProduct = (section: "sticker" | "postcard") =>
     currency: baseCurrency,
     imageSrc: sheet.imageSrc,
     moreImages: sheet.moreImages,
+    stockLeft: sheet.stockLeft,
     purchasable: true,
     cartEligible: true,
     family: "sticker",
@@ -150,6 +153,7 @@ const stickerProducts: CatalogProduct[] = stickerSheetListings.map((sheet) => ({
   currency: baseCurrency,
   imageSrc: sheet.imageSrc,
   moreImages: sheet.moreImages,
+  stockLeft: sheet.stockLeft,
   purchasable: true,
   cartEligible: true,
   family: "sticker" as const,
@@ -230,4 +234,9 @@ export function isRewardDiscountProduct(product: CatalogProduct): boolean {
       product.family === "snail_mail" ||
       product.family === "stationery")
   );
+}
+
+/** Most a customer can put in one order. */
+export function maxOrderQuantity(product: CatalogProduct): number {
+  return Math.max(0, Math.min(99, product.stockLeft ?? 99));
 }

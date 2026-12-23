@@ -78,6 +78,11 @@ export default async function PostcardProductPage({
           </p>
           <h1 className="page-title mt-2">{product.nameEn}</h1>
           <p className="mt-4 font-serif text-3xl text-chocolate">{priced.primary}</p>
+          {product.stockLeft !== undefined ? (
+            <p className="mt-2 inline-block rounded-full bg-pink/25 px-3 py-1 text-sm font-medium text-pink-deep">
+              {dict.stickerSheets.onlyLeft.replace("{n}", String(product.stockLeft))}
+            </p>
+          ) : null}
           <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-chocolate-soft">
             {product.descriptionEn}
           </p>
@@ -91,6 +96,7 @@ export default async function PostcardProductPage({
             quantityLabel={dict.stickerSheets.quantity}
             decreaseLabel={dict.stickerSheets.decrease}
             increaseLabel={dict.stickerSheets.increase}
+            max={product.stockLeft}
           />
         </div>
       </div>
