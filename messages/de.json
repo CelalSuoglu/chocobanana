@@ -136,7 +136,8 @@
     "emptyCtaClub": "Zum Snail Mail Club",
     "emptyCtaInstagram": "Auf Instagram folgen",
     "postageNote": "Porto wird an der Kasse hinzugefügt: CA$1 pro Bogen in Kanada, CA$2 in die USA, CA$3 in andere Länder.",
-    "onlyLeft": "Nur noch {n}"
+    "onlyLeft": "Nur noch {n}",
+    "soldOut": "Ausverkauft"
   },
   "postcards": {
     "title": "Postkarten",

@@ -191,16 +191,40 @@ export const catalogProducts: readonly CatalogProduct[] = [
   ...snailMailProducts,
 ];
 
+/**
+ * Products the owner added in the owner panel (stored in the database).
+ * Filled on the server by loadShopProducts() and in the browser by
+ * <CatalogRegistry>, so the same lookups work everywhere.
+ */
+let dynamicProducts: CatalogProduct[] = [];
+/** Live pieces left (browser copy), productId → count. */
+let liveStock: Record<string, number> = {};
+
+export function setDynamicProducts(products: CatalogProduct[]): void {
+  dynamicProducts = products;
+}
+
+export function setLiveStock(stock: Record<string, number>): void {
+  liveStock = stock;
+}
+
+export function allCatalogProducts(): CatalogProduct[] {
+  return [...catalogProducts, ...dynamicProducts];
+}
+
 export function getCatalogProduct(id: string): CatalogProduct | undefined {
-  return catalogProducts.find((product) => product.id === id);
+  return (
+    catalogProducts.find((product) => product.id === id) ??
+    dynamicProducts.find((product) => product.id === id)
+  );
 }
 
 export function getPurchasableProducts(): CatalogProduct[] {
-  return catalogProducts.filter((product) => product.purchasable);
+  return allCatalogProducts().filter((product) => product.purchasable);
 }
 
 export function getCartEligibleProducts(): CatalogProduct[] {
-  return catalogProducts.filter(
+  return allCatalogProducts().filter(
     (product) =>
       product.purchasable &&
       product.cartEligible &&
@@ -209,14 +233,14 @@ export function getCartEligibleProducts(): CatalogProduct[] {
 }
 
 export function getStickerSheetProducts(): CatalogProduct[] {
-  return catalogProducts.filter(
+  return allCatalogProducts().filter(
     (product) =>
       product.purchasable && product.family === "sticker" && product.section !== "postcard",
   );
 }
 
 export function getPostcardProducts(): CatalogProduct[] {
-  return catalogProducts.filter(
+  return allCatalogProducts().filter(
     (product) => product.purchasable && product.section === "postcard",
   );
 }
@@ -238,5 +262,9 @@ export function isRewardDiscountProduct(product: CatalogProduct): boolean {
 
 /** Most a customer can put in one order. */
 export function maxOrderQuantity(product: CatalogProduct): number {
-  return Math.max(0, Math.min(99, product.stockLeft ?? 99));
+  const left = liveStock[product.id] ?? product.stockLeft;
+  return Math.max(0, Math.min(99, left ?? 99));
 }
+
+/** "Only N left" shows from this many pieces down. */
+export const LOW_STOCK_THRESHOLD = 5;

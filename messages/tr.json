@@ -136,7 +136,8 @@
     "emptyCtaClub": "Snail Mail Club'a göz at",
     "emptyCtaInstagram": "Instagram'da takip et",
     "postageNote": "Posta ücreti ödeme sırasında eklenir: Kanada için sayfa başı CA$1, ABD için CA$2, diğer ülkeler için CA$3.",
-    "onlyLeft": "Son {n} adet"
+    "onlyLeft": "Son {n} adet",
+    "soldOut": "Tükendi"
   },
   "postcards": {
     "title": "Kartpostallar",

@@ -10,6 +10,9 @@ import {
 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/site-shell";
+import { CatalogRegistry } from "@/components/catalog-registry";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
+import { getStockRecord } from "@/lib/catalog/stock";
 import {
   getDirection,
   isLocale,
@@ -137,6 +140,8 @@ export default async function LocaleLayout({
   const direction = getDirection(locale);
   const dict = await getDictionary(locale);
   const app = await getNativeAppContext();
+  const shopProducts = await loadShopProducts();
+  const liveStock = await getStockRecord();
 
   return (
     <html
@@ -156,6 +161,7 @@ export default async function LocaleLayout({
                 : ""
         }`}
       >
+        <CatalogRegistry products={shopProducts} stock={liveStock} />
         <SiteShell locale={locale} dict={dict}>
           {children}
         </SiteShell>

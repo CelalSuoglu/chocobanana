@@ -321,3 +321,34 @@ model PushDevice {
 
   @@index([userId])
 }
+
+/// Pieces left for a shop item. No row = the starting count from the code
+/// catalog (stockLeft), if any. -1 = not tracked. Lowered by paid orders,
+/// set by the owner in Products & stock.
+model ProductStock {
+  productId String   @id
+  quantity  Int
+  updatedAt DateTime @default(now())
+}
+
+/// Product added by the owner in the owner panel.
+model ShopProduct {
+  id             String   @id
+  /// "sticker" or "postcard"
+  section        String
+  nameEn         String
+  descriptionEn  String
+  amountCadCents Int
+  imageIds       String[] @default([])
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now())
+}
+
+/// Product photo uploaded in the owner panel.
+model ShopImage {
+  id          String   @id
+  contentType String
+  data        Bytes
+  createdAt   DateTime @default(now())
+}

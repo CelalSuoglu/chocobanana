@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import type { FulfillmentStatus, Prisma } from "@prisma/client";
 import { getCatalogProduct } from "@/lib/catalog/products";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 import { makeOrderNumber } from "@/lib/orders/number";
 import {
   snailMailPriceCadCents,
@@ -136,6 +137,8 @@ export async function createPaidOrderFromCheckoutSession(options: {
     throw new Error("DATABASE_URL is required to persist orders.");
   }
 
+  // Owner-added products must be known for item lookups below.
+  await loadShopProducts();
   const prisma = requirePrisma();
   const { eventId, session } = options;
 

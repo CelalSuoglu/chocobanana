@@ -5,12 +5,16 @@ import { SITE_INSTAGRAM_URL } from "@/lib/site-contact";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyButton } from "@/components/buy-button";
-import { getStickerSheetProducts } from "@/lib/catalog/products";
+import { getStickerSheetProducts, LOW_STOCK_THRESHOLD } from "@/lib/catalog/products";
 import { baseCurrency, formatCatalogPrice } from "@/lib/currency/config";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { hrefFor } from "@/lib/nav";
+import { getStockLevels } from "@/lib/catalog/stock";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 import { paymentsCheckoutEnabled } from "@/lib/stripe/config";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -29,8 +33,10 @@ export default async function StickerSheetsPage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const dict = await getDictionary(raw);
+  await loadShopProducts();
   const products = getStickerSheetProducts();
   const checkoutOpen = paymentsCheckoutEnabled();
+  const stock = await getStockLevels();
 
   return (
     <main className="section-pad mx-auto w-full max-w-6xl flex-1 py-8 md:py-12">
@@ -77,6 +83,8 @@ export default async function StickerSheetsPage({
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
+            const left = stock.get(product.id);
+            const soldOut = left === 0;
             const priced = formatCatalogPrice({
               amountCadCents: product.amountCadCents,
               locale: raw,
@@ -101,9 +109,11 @@ export default async function StickerSheetsPage({
                   </h2>
                   <p className="mt-1 font-serif text-lg text-chocolate">
                     {priced.primary}
-                    {product.stockLeft !== undefined ? (
+                    {left !== undefined && left <= LOW_STOCK_THRESHOLD ? (
                       <span className="ms-2 inline-block rounded-full bg-pink/25 px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-pink-deep">
-                        {dict.stickerSheets.onlyLeft.replace("{n}", String(product.stockLeft))}
+                        {soldOut
+                          ? dict.stickerSheets.soldOut
+                          : dict.stickerSheets.onlyLeft.replace("{n}", String(left))}
                       </span>
                     ) : null}
                   </p>
@@ -114,9 +124,9 @@ export default async function StickerSheetsPage({
                     productId={product.id}
                     locale={raw}
                     label={dict.checkout.buy}
-                    unavailableLabel={dict.stickerSheets.emptyBody}
+                    unavailableLabel={soldOut ? dict.stickerSheets.soldOut : dict.stickerSheets.emptyBody}
                     errorLabel={dict.checkout.error}
-                    enabled={checkoutOpen}
+                    enabled={checkoutOpen && !soldOut}
                     className="mt-4"
                   />
                 </div>

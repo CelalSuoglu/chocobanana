@@ -14,6 +14,11 @@ const PANEL_LINKS = [
     match: (path: string) => path.startsWith("/owner/orders"),
   },
   {
+    href: "/owner/catalog",
+    label: "Products & stock",
+    match: (path: string) => path.startsWith("/owner/catalog"),
+  },
+  {
     href: "/owner/reports",
     label: "Invoices & tax",
     match: (path: string) => path.startsWith("/owner/reports"),

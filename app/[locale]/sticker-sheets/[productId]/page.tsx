@@ -5,12 +5,14 @@ import { ProductGallery } from "@/components/product-gallery";
 import { StickerAddToCart } from "@/components/sticker-add-to-cart";
 import {
   getCatalogProduct,
-  getStickerSheetProducts,
+  getStickerSheetProducts, LOW_STOCK_THRESHOLD,
 } from "@/lib/catalog/products";
 import { baseCurrency, formatCatalogPrice } from "@/lib/currency/config";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { hrefFor } from "@/lib/nav";
+import { getStockLeft } from "@/lib/catalog/stock";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; productId: string }>;
 }): Promise<Metadata> {
   const { locale: raw, productId } = await params;
+  await loadShopProducts();
   if (!isLocale(raw)) return {};
   const product = getCatalogProduct(productId);
   if (!product || product.family !== "sticker" || product.section === "postcard") return {};
@@ -36,6 +39,7 @@ export default async function StickerSheetProductPage({
   params,
 }: PageProps<"/[locale]/sticker-sheets/[productId]">) {
   const { locale: raw, productId } = await params;
+  await loadShopProducts();
   if (!isLocale(raw)) notFound();
   const product = getCatalogProduct(productId);
   if (!product || product.family !== "sticker" || product.section === "postcard" || !product.purchasable) {
@@ -43,6 +47,7 @@ export default async function StickerSheetProductPage({
   }
 
   const dict = await getDictionary(raw);
+  const left = await getStockLeft(product.id);
   const priced = formatCatalogPrice({
     amountCadCents: product.amountCadCents,
     locale: raw,
@@ -78,12 +83,14 @@ export default async function StickerSheetProductPage({
           </p>
           <h1 className="page-title mt-2">{product.nameEn}</h1>
           <p className="mt-4 font-serif text-3xl text-chocolate">{priced.primary}</p>
-          {product.stockLeft !== undefined ? (
+          {left !== undefined && left <= LOW_STOCK_THRESHOLD ? (
             <p className="mt-2 inline-block rounded-full bg-pink/25 px-3 py-1 text-sm font-medium text-pink-deep">
-              {dict.stickerSheets.onlyLeft.replace("{n}", String(product.stockLeft))}
+              {left === 0
+                ? dict.stickerSheets.soldOut
+                : dict.stickerSheets.onlyLeft.replace("{n}", String(left))}
             </p>
           ) : null}
-          <p className="mt-4 text-sm leading-relaxed text-chocolate-soft">
+          <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-chocolate-soft">
             {product.descriptionEn}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-chocolate-soft">
@@ -92,6 +99,7 @@ export default async function StickerSheetProductPage({
           <p className="mt-3 text-sm leading-relaxed text-chocolate-soft">
             {dict.stickerSheets.postageNote}
           </p>
+          {left === 0 ? null : (
           <StickerAddToCart
             productId={product.id}
             label={dict.cart.addToCart}
@@ -99,8 +107,9 @@ export default async function StickerSheetProductPage({
             quantityLabel={dict.stickerSheets.quantity}
             decreaseLabel={dict.stickerSheets.decrease}
             increaseLabel={dict.stickerSheets.increase}
-            max={product.stockLeft}
+            max={left}
           />
+          )}
         </div>
       </div>
     </main>

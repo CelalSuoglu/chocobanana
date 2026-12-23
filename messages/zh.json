@@ -136,7 +136,8 @@
     "emptyCtaClub": "了解 Snail Mail Club",
     "emptyCtaInstagram": "关注 Instagram",
     "postageNote": "邮费在结账时加收：加拿大每张 CA$1，美国 CA$2，其他国家 CA$3。",
-    "onlyLeft": "仅剩 {n} 件"
+    "onlyLeft": "仅剩 {n} 件",
+    "soldOut": "已售罄"
   },
   "postcards": {
     "title": "明信片",

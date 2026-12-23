@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { decrementStockForOrder } from "@/lib/catalog/stock";
 import type Stripe from "stripe";
 import { isDatabaseConfigured, requirePrisma } from "@/lib/db";
 import {
@@ -133,6 +134,16 @@ async function recordPaidCheckoutSession(
   }
 
   if (orderResult.created && orderResult.orderId) {
+    // Lower stock once, when the paid order is first recorded.
+    try {
+      const items = await requirePrisma().orderItem.findMany({
+        where: { orderId: orderResult.orderId },
+        select: { catalogProductId: true, quantity: true },
+      });
+      await decrementStockForOrder(items);
+    } catch (error) {
+      console.error("[stock] decrement failed", orderResult.orderId, error);
+    }
     await sendGuestOrderConfirmation(orderResult.orderId);
   }
 

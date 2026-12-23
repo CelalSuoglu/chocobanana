@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { getCatalogProduct, isRewardDiscountProduct } from "@/lib/catalog/products";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 import { isDatabaseConfigured, requirePrisma } from "@/lib/db";
 import { quoteRewardCode } from "@/lib/rewards/engine";
 import { isComingSoonGateActiveForRequest } from "@/lib/site-access";
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
     items.push({ productId: body.productId.trim(), quantity: 1 });
   }
 
+  await loadShopProducts();
   let subtotalCadCents = 0;
   for (const item of items) {
     const product = getCatalogProduct(item.productId);

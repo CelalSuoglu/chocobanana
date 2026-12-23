@@ -136,7 +136,8 @@
     "emptyCtaClub": "Voir le Snail Mail Club",
     "emptyCtaInstagram": "Suivre sur Instagram",
     "postageNote": "L'affranchissement est ajouté au paiement : 1 $ CA par planche au Canada, 2 $ CA vers les États-Unis, 3 $ CA vers les autres pays.",
-    "onlyLeft": "Plus que {n}"
+    "onlyLeft": "Plus que {n}",
+    "soldOut": "Épuisé"
   },
   "postcards": {
     "title": "Cartes postales",

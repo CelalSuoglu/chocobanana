@@ -1,4 +1,6 @@
 import "server-only";
+import { getStockLeft } from "@/lib/catalog/stock";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 import type Stripe from "stripe";
 import {
   getCatalogProduct,
@@ -211,6 +213,7 @@ export async function createCheckoutSession(options: {
     return { ok: false, error: resolved.error, status: resolved.status };
   }
 
+  await loadShopProducts();
   const lineProducts: { product: CatalogProduct; quantity: number }[] = [];
   for (const item of resolved) {
     const product = getCatalogProduct(item.productId);
@@ -237,10 +240,14 @@ export async function createCheckoutSession(options: {
         status: 400,
       };
     }
-    if (product.stockLeft !== undefined && item.quantity > product.stockLeft) {
+    const stockLeft = await getStockLeft(product.id);
+    if (stockLeft !== undefined && item.quantity > stockLeft) {
       return {
         ok: false,
-        error: `Only ${product.stockLeft} left of ${product.nameEn}. Please lower the quantity in your cart.`,
+        error:
+          stockLeft === 0
+            ? `${product.nameEn} is sold out. Please remove it from your cart.`
+            : `Only ${stockLeft} left of ${product.nameEn}. Please lower the quantity in your cart.`,
         status: 409,
       };
     }
