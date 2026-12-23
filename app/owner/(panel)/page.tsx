@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { OwnerAutoRefresh } from "@/components/owner-auto-refresh";
-import { OwnerPublicOpening } from "@/components/owner-public-opening";
 import { displayName } from "@/lib/auth/profile";
 import { countContactMessages, listContactMessages } from "@/lib/contact/repository";
 import { isDatabaseConfigured, requirePrisma } from "@/lib/db";
@@ -58,7 +57,6 @@ export default async function OwnerDashboardPage() {
         <OwnerAutoRefresh />
       </div>
 
-      {configured ? <OwnerPublicOpening /> : null}
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
