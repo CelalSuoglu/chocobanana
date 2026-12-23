@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/site-shell";
 import { CatalogRegistry } from "@/components/catalog-registry";
 import { loadShopProducts } from "@/lib/catalog/shop-db";
+import { allClubIssues } from "@/lib/catalog/club-issues";
 import { getStockRecord } from "@/lib/catalog/stock";
 import {
   getDirection,
@@ -161,7 +162,7 @@ export default async function LocaleLayout({
                 : ""
         }`}
       >
-        <CatalogRegistry products={shopProducts} stock={liveStock} />
+        <CatalogRegistry products={shopProducts} stock={liveStock} issues={allClubIssues()} />
         <SiteShell locale={locale} dict={dict}>
           {children}
         </SiteShell>

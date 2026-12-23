@@ -2,6 +2,7 @@ import { baseCurrency } from "@/lib/currency/config";
 import {
   SNAIL_MAIL_REGIONS,
   SNAIL_MAIL_TERMS,
+  parseSnailMailProductId,
   snailMailPriceCadCents,
   snailMailProductId,
   snailMailRegionLabel,
@@ -11,7 +12,7 @@ import {
 } from "@/lib/catalog/snail-mail";
 import { stickerSheetListings } from "@/lib/catalog/sticker-sheets";
 import { postcardListings } from "@/lib/catalog/postcards";
-import { CLUB_ISSUES, issueMonthLabel, issueStartKey } from "@/lib/catalog/club-issues";
+import { getClubIssueByStartKey, issueMonthLabel } from "@/lib/catalog/club-issues";
 
 /**
  * Payment kind differences (do not assume one model for the whole shop):
@@ -50,6 +51,8 @@ export type CatalogProduct = {
   imageSrc: string;
   /** Extra photos for the product gallery. */
   moreImages?: string[];
+  /** Ordered photos and videos for the gallery; wins over imageSrc + moreImages. */
+  media?: string[];
   /** Pieces left (hand-set). Caps the quantity per order. */
   stockLeft?: number;
   /** Only for kind === "subscription" */
@@ -160,29 +163,43 @@ const stickerProducts: CatalogProduct[] = stickerSheetListings.map((sheet) => ({
   section: "sticker" as const,
 }));
 
-/** Packages with no fixed start (older carts) plus one set per club issue. */
-const snailMailStarts: { key: string | null; label: string | null }[] = [
-  { key: null, label: null },
-  ...CLUB_ISSUES.map((issue) => ({ key: issueStartKey(issue), label: issueMonthLabel(issue) })),
-];
-
-const snailMailProducts: CatalogProduct[] = snailMailStarts.flatMap((start) =>
-  SNAIL_MAIL_TERMS.flatMap((term) =>
-  SNAIL_MAIL_REGIONS.map((region) => ({
-    id: snailMailProductId(term, region, start.key),
-    nameEn: `Snail Mail Club — ${snailMailTermLabel(term)} — ${snailMailRegionLabel(region)}${start.label ? ` — starts ${start.label}` : ""}`,
-    descriptionEn: `${term} envelope${term === 1 ? "" : "s"}, one each month${start.label ? `, starting with the ${start.label} envelope` : ""}. Standard postage is included. Paid once and does not renew.`,
-    kind: "one_time" as const,
+function snailMailProduct(
+  term: SnailMailTerm,
+  region: SnailMailRegion,
+  start: { key: string; label: string; purchasable: boolean } | null,
+): CatalogProduct {
+  return {
+    id: snailMailProductId(term, region, start?.key ?? null),
+    nameEn: `Snail Mail Club — ${snailMailTermLabel(term)} — ${snailMailRegionLabel(region)}${start ? ` — starts ${start.label}` : ""}`,
+    descriptionEn: `${term} envelope${term === 1 ? "" : "s"}, one each month${start ? `, starting with the ${start.label} envelope` : ""}. Standard postage is included. Paid once and does not renew.`,
+    kind: "one_time",
     amountCadCents: snailMailPriceCadCents(region, term),
     currency: baseCurrency,
     imageSrc: "/logo.jpg",
-    purchasable: true,
+    purchasable: start?.purchasable ?? true,
     cartEligible: true,
-    family: "snail_mail" as const,
+    family: "snail_mail",
     snailMail: { termMonths: term, region },
-  })),
-  ),
+  };
+}
+
+/** Packages with no fixed start (older carts). Issue packages are built on lookup. */
+const snailMailProducts: CatalogProduct[] = SNAIL_MAIL_TERMS.flatMap((term) =>
+  SNAIL_MAIL_REGIONS.map((region) => snailMailProduct(term, region, null)),
 );
+
+/** A package that starts with a Mail Club issue (built-in or owner-added). */
+function issueSnailMailProduct(id: string): CatalogProduct | undefined {
+  const parsed = parseSnailMailProductId(id);
+  if (!parsed?.startKey) return undefined;
+  const issue = getClubIssueByStartKey(parsed.startKey);
+  if (!issue) return undefined;
+  return snailMailProduct(parsed.term, parsed.region, {
+    key: parsed.startKey,
+    label: issueMonthLabel(issue),
+    purchasable: !issue.hidden,
+  });
+}
 
 export const catalogProducts: readonly CatalogProduct[] = [
   ...stationeryProducts,
@@ -208,15 +225,30 @@ export function setLiveStock(stock: Record<string, number>): void {
   liveStock = stock;
 }
 
+/** Built-in products (with owner edits applied) plus owner-added products. */
 export function allCatalogProducts(): CatalogProduct[] {
-  return [...catalogProducts, ...dynamicProducts];
+  const overridden = new Set(dynamicProducts.map((product) => product.id));
+  return [...catalogProducts.filter((product) => !overridden.has(product.id)), ...dynamicProducts];
 }
 
 export function getCatalogProduct(id: string): CatalogProduct | undefined {
   return (
+    dynamicProducts.find((product) => product.id === id) ??
     catalogProducts.find((product) => product.id === id) ??
-    dynamicProducts.find((product) => product.id === id)
+    issueSnailMailProduct(id)
   );
+}
+
+/** The built-in (code) version of a product, ignoring owner edits. */
+export function getBuiltInProduct(id: string): CatalogProduct | undefined {
+  return catalogProducts.find((product) => product.id === id);
+}
+
+/** Gallery list: photos and videos in order. */
+export function productMedia(product: CatalogProduct): string[] {
+  return product.media && product.media.length > 0
+    ? product.media
+    : [product.imageSrc, ...(product.moreImages ?? [])];
 }
 
 export function getPurchasableProducts(): CatalogProduct[] {

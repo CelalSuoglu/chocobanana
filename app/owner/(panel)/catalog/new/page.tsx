@@ -9,7 +9,7 @@ export default function OwnerNewProductPage() {
       </Link>
       <h1 className="page-title mt-3">Add product</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-chocolate-soft">
-        It appears on the site right after saving. Postage is added at checkout like sticker
+        It appears on the site right after saving. Add 2–3 photos and a video if you like; the first photo is the cover. Postage is added at checkout like sticker
         sheets (CA$1 Canada, CA$2 USA, CA$3 elsewhere, per item).
       </p>
       <OwnerProductForm />

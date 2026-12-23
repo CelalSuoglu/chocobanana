@@ -1,41 +1,35 @@
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth/session";
+import { getBuiltInProduct } from "@/lib/catalog/products";
 import {
   getShopProductRow,
-  insertShopImage,
-  insertShopProduct,
   newShopProductId,
-  SHOP_IMAGE_MAX_BYTES,
-  SHOP_IMAGE_TYPES,
-  updateShopProduct,
+  upsertShopProduct,
   type ShopSection,
 } from "@/lib/catalog/shop-db";
 import { setStockLeft } from "@/lib/catalog/stock";
 import { isDatabaseConfigured } from "@/lib/db";
+import { isAllowedMediaUrl, isVideoUrl } from "@/lib/media";
 
 function fail(error: string, status = 400) {
   return Response.json({ ok: false, error }, { status });
 }
 
-/** Owner: create or update a shop product (multipart form with photos). */
+/** Owner: create or update a product. Built-in products are edited by id. */
 export async function POST(request: Request) {
   await requireOwner();
   if (!isDatabaseConfigured()) return fail("Database is not configured.", 500);
 
-  let form: FormData;
-  try {
-    form = await request.formData();
-  } catch {
-    return fail("Could not read the form. Try smaller photos.");
-  }
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!body) return fail("Could not read the form.");
 
-  const existingId = String(form.get("id") ?? "").trim();
-  const nameEn = String(form.get("nameEn") ?? "").trim().slice(0, 120);
-  const descriptionEn = String(form.get("descriptionEn") ?? "").trim().slice(0, 4000);
-  const section: ShopSection = form.get("section") === "postcard" ? "postcard" : "sticker";
-  const price = Number(String(form.get("price") ?? "").replace(",", "."));
-  const stockRaw = String(form.get("stock") ?? "").trim();
+  const existingId = String(body.id ?? "").trim();
+  const nameEn = String(body.nameEn ?? "").trim().slice(0, 120);
+  const descriptionEn = String(body.descriptionEn ?? "").trim().slice(0, 4000);
+  const price = Number(String(body.price ?? "").replace(",", "."));
+  const stockRaw = String(body.stock ?? "").trim();
   const stock = stockRaw === "" ? null : Number(stockRaw);
+  const media = Array.isArray(body.media) ? body.media.map(String).filter(isAllowedMediaUrl).slice(0, 12) : [];
 
   if (!nameEn) return fail("Add a product name.");
   if (!descriptionEn) return fail("Add a description.");
@@ -45,48 +39,31 @@ export async function POST(request: Request) {
   if (stock !== null && (!Number.isInteger(stock) || stock < 0 || stock > 9999)) {
     return fail("Stock must be a whole number (0–9999), or empty for unlimited.");
   }
-  const amountCadCents = Math.round(price * 100);
 
-  const files = form.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
-  if (files.length > 8) return fail("Up to 8 photos.");
-  for (const file of files) {
-    if (!(SHOP_IMAGE_TYPES as readonly string[]).includes(file.type)) {
-      return fail("Photos must be JPEG, PNG or WebP.");
-    }
-    if (file.size > SHOP_IMAGE_MAX_BYTES) return fail("A photo is too large.");
-  }
-
+  const builtIn = existingId ? getBuiltInProduct(existingId) : undefined;
+  if (builtIn && builtIn.family !== "sticker") return fail("This product cannot be edited here.");
   const existing = existingId ? await getShopProductRow(existingId) : null;
-  if (existingId && !existing) return fail("Product not found.", 404);
-  if (!existing && files.length === 0) return fail("Add at least one photo.");
+  if (existingId && !existing && !builtIn) return fail("Product not found.", 404);
+  if (!builtIn && !media.some((url) => !isVideoUrl(url))) return fail("Add at least one photo.");
 
-  const imageIds: string[] = [];
-  for (const file of files) {
-    imageIds.push(await insertShopImage(file.type, Buffer.from(await file.arrayBuffer())));
-  }
+  const section: ShopSection = builtIn
+    ? builtIn.section === "postcard"
+      ? "postcard"
+      : "sticker"
+    : body.section === "postcard"
+      ? "postcard"
+      : "sticker";
+  const id = existingId || (await newShopProductId(nameEn));
 
-  let id: string;
-  if (existing) {
-    id = existing.id;
-    await updateShopProduct(id, {
-      section,
-      nameEn,
-      descriptionEn,
-      amountCadCents,
-      imageIds: imageIds.length > 0 ? imageIds : undefined,
-    });
-  } else {
-    id = await newShopProductId(nameEn);
-    await insertShopProduct({
-      id,
-      section,
-      nameEn,
-      descriptionEn,
-      amountCadCents,
-      imageIds,
-      active: true,
-    });
-  }
+  await upsertShopProduct({
+    id,
+    section,
+    nameEn,
+    descriptionEn,
+    amountCadCents: Math.round(price * 100),
+    mediaUrls: media,
+    active: existing?.active ?? true,
+  });
   await setStockLeft(id, stock);
 
   revalidatePath("/owner/catalog");

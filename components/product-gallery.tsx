@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { isVideoUrl } from "@/lib/media";
 
 type ProductGalleryProps = {
   images: string[];
@@ -34,14 +35,25 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
       >
         {images.map((src, i) => (
           <div key={src} className="relative h-full w-full shrink-0 snap-center">
-            <Image
-              src={src}
-              alt={many ? `${alt} (${i + 1}/${images.length})` : alt}
-              fill
-              priority={i === 0}
-              className="object-cover"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
+            {isVideoUrl(src) ? (
+              <video
+                src={src}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={many ? `${alt} (${i + 1}/${images.length})` : alt}
+                className="h-full w-full bg-black object-contain"
+              />
+            ) : (
+              <Image
+                src={src}
+                alt={many ? `${alt} (${i + 1}/${images.length})` : alt}
+                fill
+                priority={i === 0}
+                className="object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            )}
           </div>
         ))}
       </div>

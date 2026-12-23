@@ -340,6 +340,8 @@ model ShopProduct {
   descriptionEn  String
   amountCadCents Int
   imageIds       String[] @default([])
+  /// Ordered photo and video URLs; replaces imageIds when not empty.
+  mediaUrls      String[] @default([])
   active         Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @default(now())
@@ -351,4 +353,19 @@ model ShopImage {
   contentType String
   data        Bytes
   createdAt   DateTime @default(now())
+}
+
+/// Mail Club issue managed in the owner panel. A row with a built-in slug
+/// overrides or hides that issue.
+model ClubIssue {
+  slug      String   @id
+  year      Int
+  month     Int
+  number    Int
+  titleEn   String   @default("")
+  bodyEn    String   @default("")
+  mediaUrls String[] @default([])
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
 }

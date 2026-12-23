@@ -5,7 +5,9 @@ import { ProductGallery } from "@/components/product-gallery";
 import { StickerAddToCart } from "@/components/sticker-add-to-cart";
 import {
   getCatalogProduct,
-  getPostcardProducts, LOW_STOCK_THRESHOLD,
+  getPostcardProducts,
+  LOW_STOCK_THRESHOLD,
+  productMedia,
 } from "@/lib/catalog/products";
 import { baseCurrency, formatCatalogPrice } from "@/lib/currency/config";
 import { isLocale, locales } from "@/lib/i18n/config";
@@ -74,7 +76,7 @@ export default async function PostcardProductPage({
 
       <div className="mt-6 grid items-start gap-8 md:grid-cols-2">
         <ProductGallery
-          images={[product.imageSrc, ...(product.moreImages ?? [])]}
+          images={productMedia(product)}
           alt={product.nameEn}
         />
         <div>

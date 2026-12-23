@@ -4,13 +4,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { clubIssueCopy } from "@/lib/catalog/club-copy";
-import { CLUB_ISSUES, issueMonthLabel } from "@/lib/catalog/club-issues";
+import { issueMonthLabel, listClubIssues } from "@/lib/catalog/club-issues";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
+import { firstPhoto } from "@/lib/media";
 import { snailMailPriceCadCents } from "@/lib/catalog/snail-mail";
 import { baseCurrency, formatCatalogPrice } from "@/lib/currency/config";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { hrefFor } from "@/lib/nav";
 import { ClubDetails } from "./club-shared";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -28,6 +32,8 @@ export default async function MailClubPage({
 }: PageProps<"/[locale]/snail-mail-club">) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
+  await loadShopProducts();
+  const issues = listClubIssues();
   const dict = await getDictionary(raw);
   const from = formatCatalogPrice({
     amountCadCents: snailMailPriceCadCents("canada", 1),
@@ -55,7 +61,7 @@ export default async function MailClubPage({
         <h2 className="font-serif text-2xl text-chocolate md:text-3xl">{dict.mailClub.issuesTitle}</h2>
         <p className="body-copy mt-2 max-w-2xl">{dict.mailClub.issuesLead}</p>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-          {CLUB_ISSUES.map((issue, index) => {
+          {issues.map((issue, index) => {
             const copy = clubIssueCopy(dict, issue);
             const href = hrefFor(raw, `/snail-mail-club/${issue.slug}`);
             return (
@@ -63,7 +69,7 @@ export default async function MailClubPage({
                 <Link href={href} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden bg-cream">
                     <Image
-                      src={issue.images[0]!}
+                      src={firstPhoto(issue.images)}
                       alt={copy.alt}
                       fill
                       priority={index === 0}

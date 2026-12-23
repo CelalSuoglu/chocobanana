@@ -8,7 +8,10 @@ import { getClubIssue, issueMonthLabel, issueStartKey } from "@/lib/catalog/club
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { paymentsCheckoutEnabled } from "@/lib/stripe/config";
+import { loadShopProducts } from "@/lib/catalog/shop-db";
 import { ClubDetails } from "../club-shared";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -16,6 +19,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; issue: string }>;
 }): Promise<Metadata> {
   const { locale: raw, issue: slug } = await params;
+  await loadShopProducts();
   const issue = getClubIssue(slug);
   if (!isLocale(raw) || !issue) return {};
   const dict = await getDictionary(raw);
@@ -28,8 +32,9 @@ export default async function ClubIssuePage({
   params: Promise<{ locale: string; issue: string }>;
 }) {
   const { locale: raw, issue: slug } = await params;
+  await loadShopProducts();
   const issue = getClubIssue(slug);
-  if (!isLocale(raw) || !issue) notFound();
+  if (!isLocale(raw) || !issue || issue.hidden) notFound();
   const dict = await getDictionary(raw);
   const copy = clubIssueCopy(dict, issue);
   const month = issueMonthLabel(issue, raw);
@@ -58,7 +63,7 @@ export default async function ClubIssuePage({
             {dict.mailClub.issueLabel.replace("{n}", String(issue.number).padStart(2, "0"))} · {month}
           </p>
           <h1 className="page-title mt-2">{copy.title}</h1>
-          <p className="body-copy mt-3">{copy.body}</p>
+          <p className="body-copy mt-3 whitespace-pre-line">{copy.body}</p>
           <p className="mt-3 text-sm font-medium text-chocolate">
             {dict.mailClub.startsWith.replace("{month}", month)}
           </p>
