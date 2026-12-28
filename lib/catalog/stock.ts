@@ -4,7 +4,27 @@ import {
   getCatalogProduct,
   type CatalogProduct,
 } from "@/lib/catalog/products";
+import { getClubIssueByStartKey } from "@/lib/catalog/club-issues";
+import { parseSnailMailProductId } from "@/lib/catalog/snail-mail";
 import { getPrisma, requirePrisma } from "@/lib/db";
+
+/** Stock row id for a Mail Club issue (envelopes left for new members). */
+export function clubIssueStockKey(slug: string): string {
+  return `club:${slug}`;
+}
+
+/**
+ * Which stock count an item uses: its own id, or for a club package that
+ * starts with an issue, that issue's envelope count.
+ */
+export function stockKeyForProductId(productId: string): string {
+  const parsed = parseSnailMailProductId(productId);
+  if (parsed) {
+    const issue = parsed.startKey ? getClubIssueByStartKey(parsed.startKey) : undefined;
+    return issue ? clubIssueStockKey(issue.slug) : productId;
+  }
+  return productId;
+}
 
 /**
  * Live stock. The ProductStock table holds the current count once an item has
@@ -54,12 +74,19 @@ export async function decrementStockForOrder(
     .map((item) => ({ item, product: getCatalogProduct(item.catalogProductId) }))
     .filter(
       (entry): entry is { item: (typeof items)[number]; product: CatalogProduct } =>
-        Boolean(entry.product) && entry.product!.family !== "snail_mail" && entry.item.quantity > 0,
+        Boolean(entry.product) && entry.item.quantity > 0,
     );
   if (lines.length === 0) return;
   await prisma.$transaction(
     lines.map(({ item, product }) =>
-      product.stockLeft !== undefined
+      product.family === "snail_mail"
+        ? // A club package uses one envelope of its starting issue.
+          prisma.$executeRaw`
+            UPDATE "ProductStock"
+            SET "quantity" = GREATEST(0, "quantity" - ${item.quantity}::int), "updatedAt" = NOW()
+            WHERE "productId" = ${stockKeyForProductId(item.catalogProductId)} AND "quantity" >= 0
+              AND ${stockKeyForProductId(item.catalogProductId)} LIKE 'club:%'`
+        : product.stockLeft !== undefined
         ? prisma.$executeRaw`
             INSERT INTO "ProductStock" ("productId", "quantity", "updatedAt")
             VALUES (${item.catalogProductId}, GREATEST(0, ${product.stockLeft}::int - ${item.quantity}::int), NOW())

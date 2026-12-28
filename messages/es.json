@@ -329,7 +329,9 @@
     "issueCta": "Ver el contenido y unirme",
     "fromPrice": "desde {price}",
     "startsWith": "Tu paquete empieza con el sobre de {month} y luego llega uno cada mes.",
-    "issueLabel": "número {n}"
+    "issueLabel": "número {n}",
+    "soldOutNote": "Este sobre está agotado. Elige otro mes para empezar tu membresía.",
+    "soldOutCta": "Ver otros meses"
   },
   "pastLetters": {
     "eyebrow": "del archivo",

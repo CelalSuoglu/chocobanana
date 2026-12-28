@@ -329,7 +329,9 @@
     "issueCta": "Ver o conteúdo e participar",
     "fromPrice": "a partir de {price}",
     "startsWith": "Seu pacote começa com o envelope de {month} e depois chega um envelope por mês.",
-    "issueLabel": "edição {n}"
+    "issueLabel": "edição {n}",
+    "soldOutNote": "Este envelope esgotou. Escolha outro mês para começar sua assinatura.",
+    "soldOutCta": "Ver outros meses"
   },
   "pastLetters": {
     "eyebrow": "do arquivo",

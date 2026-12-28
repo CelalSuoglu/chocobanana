@@ -329,7 +329,9 @@
     "issueCta": "Guarda dentro e unisciti",
     "fromPrice": "da {price}",
     "startsWith": "Il tuo pacchetto inizia con la busta di {month}, poi una busta ogni mese.",
-    "issueLabel": "numero {n}"
+    "issueLabel": "numero {n}",
+    "soldOutNote": "Questa busta è esaurita. Scegli un altro mese per iniziare l’abbonamento.",
+    "soldOutCta": "Vedi gli altri mesi"
   },
   "pastLetters": {
     "eyebrow": "dall'archivio",

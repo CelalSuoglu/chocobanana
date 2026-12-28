@@ -1,5 +1,5 @@
 import "server-only";
-import { getStockLeft } from "@/lib/catalog/stock";
+import { getStockLeft, stockKeyForProductId } from "@/lib/catalog/stock";
 import { loadShopProducts } from "@/lib/catalog/shop-db";
 import type Stripe from "stripe";
 import {
@@ -240,8 +240,12 @@ export async function createCheckoutSession(options: {
         status: 400,
       };
     }
-    const stockLeft = await getStockLeft(product.id);
-    if (stockLeft !== undefined && item.quantity > stockLeft) {
+    const stockKey = stockKeyForProductId(product.id);
+    const wanted = resolved
+      .filter((other) => stockKeyForProductId(other.productId) === stockKey)
+      .reduce((sum, other) => sum + other.quantity, 0);
+    const stockLeft = await getStockLeft(stockKey);
+    if (stockLeft !== undefined && wanted > stockLeft) {
       return {
         ok: false,
         error:

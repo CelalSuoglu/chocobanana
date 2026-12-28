@@ -329,7 +329,9 @@
     "issueCta": "查看内容并加入",
     "fromPrice": "{price} 起",
     "startsWith": "你的套餐从{month}的信封开始，之后每月一封。",
-    "issueLabel": "第 {n} 期"
+    "issueLabel": "第 {n} 期",
+    "soldOutNote": "这一期信封已售罄。请选择其他月份开始你的会员。",
+    "soldOutCta": "查看其他月份"
   },
   "pastLetters": {
     "eyebrow": "来自档案",

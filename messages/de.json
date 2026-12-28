@@ -329,7 +329,9 @@
     "issueCta": "Inhalt ansehen & mitmachen",
     "fromPrice": "ab {price}",
     "startsWith": "Dein Paket beginnt mit dem Umschlag für {month}, danach kommt jeden Monat einer.",
-    "issueLabel": "Ausgabe {n}"
+    "issueLabel": "Ausgabe {n}",
+    "soldOutNote": "Dieser Umschlag ist ausverkauft. Wähle einen anderen Monat für den Start deiner Mitgliedschaft.",
+    "soldOutCta": "Andere Monate ansehen"
   },
   "pastLetters": {
     "eyebrow": "aus dem Archiv",

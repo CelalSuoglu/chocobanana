@@ -7,6 +7,8 @@ import { clubIssueCopy } from "@/lib/catalog/club-copy";
 import { issueMonthLabel, listClubIssues } from "@/lib/catalog/club-issues";
 import { loadShopProducts } from "@/lib/catalog/shop-db";
 import { firstPhoto } from "@/lib/media";
+import { LOW_STOCK_THRESHOLD } from "@/lib/catalog/products";
+import { clubIssueStockKey, getStockLevels } from "@/lib/catalog/stock";
 import { snailMailPriceCadCents } from "@/lib/catalog/snail-mail";
 import { baseCurrency, formatCatalogPrice } from "@/lib/currency/config";
 import { isLocale } from "@/lib/i18n/config";
@@ -34,6 +36,7 @@ export default async function MailClubPage({
   if (!isLocale(raw)) notFound();
   await loadShopProducts();
   const issues = listClubIssues();
+  const stock = await getStockLevels();
   const dict = await getDictionary(raw);
   const from = formatCatalogPrice({
     amountCadCents: snailMailPriceCadCents("canada", 1),
@@ -64,6 +67,8 @@ export default async function MailClubPage({
           {issues.map((issue, index) => {
             const copy = clubIssueCopy(dict, issue);
             const href = hrefFor(raw, `/snail-mail-club/${issue.slug}`);
+            const left = stock.get(clubIssueStockKey(issue.slug));
+            const soldOut = left === 0;
             return (
               <li key={issue.slug} className="store-card overflow-hidden">
                 <Link href={href} className="group block">
@@ -76,6 +81,13 @@ export default async function MailClubPage({
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       sizes="(min-width: 640px) 50vw, 100vw"
                     />
+                    {left !== undefined && left <= LOW_STOCK_THRESHOLD ? (
+                      <span className="absolute left-3 top-3 rounded-full bg-paper/95 px-3 py-1 text-sm font-medium text-pink-deep shadow">
+                        {soldOut
+                          ? dict.stickerSheets.soldOut
+                          : dict.stickerSheets.onlyLeft.replace("{n}", String(left))}
+                      </span>
+                    ) : null}
                   </div>
                   <div className="px-5 py-5">
                     <p className="kicker">
@@ -86,7 +98,9 @@ export default async function MailClubPage({
                     <p className="mt-1 text-sm text-chocolate-soft">
                       {dict.mailClub.fromPrice.replace("{price}", from)}
                     </p>
-                    <span className="btn-primary btn-inline mt-4">{dict.mailClub.issueCta}</span>
+                    <span className={`${soldOut ? "btn-secondary" : "btn-primary"} btn-inline mt-4`}>
+                      {soldOut ? dict.stickerSheets.soldOut : dict.mailClub.issueCta}
+                    </span>
                   </div>
                 </Link>
               </li>

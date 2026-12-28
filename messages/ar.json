@@ -329,7 +329,9 @@
     "issueCta": "شاهد المحتوى وانضم",
     "fromPrice": "ابتداءً من {price}",
     "startsWith": "تبدأ باقتك بظرف {month}، ثم يصلك ظرف كل شهر.",
-    "issueLabel": "العدد {n}"
+    "issueLabel": "العدد {n}",
+    "soldOutNote": "نفد هذا الظرف. اختر شهرًا آخر لبدء اشتراكك.",
+    "soldOutCta": "عرض الأشهر الأخرى"
   },
   "pastLetters": {
     "eyebrow": "من الأرشيف",

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { hrefFor } from "@/lib/nav";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductGallery } from "@/components/product-gallery";
 import { SnailMailPackagePicker } from "@/components/snail-mail-package-picker";
@@ -9,6 +11,8 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { paymentsCheckoutEnabled } from "@/lib/stripe/config";
 import { loadShopProducts } from "@/lib/catalog/shop-db";
+import { LOW_STOCK_THRESHOLD } from "@/lib/catalog/products";
+import { clubIssueStockKey, getStockLeft } from "@/lib/catalog/stock";
 import { ClubDetails } from "../club-shared";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +42,8 @@ export default async function ClubIssuePage({
   const dict = await getDictionary(raw);
   const copy = clubIssueCopy(dict, issue);
   const month = issueMonthLabel(issue, raw);
+  const left = await getStockLeft(clubIssueStockKey(issue.slug));
+  const soldOut = left === 0;
 
   return (
     <main className="section-pad mx-auto w-full max-w-6xl flex-1 py-8 md:py-12">
@@ -67,6 +73,20 @@ export default async function ClubIssuePage({
           <p className="mt-3 text-sm font-medium text-chocolate">
             {dict.mailClub.startsWith.replace("{month}", month)}
           </p>
+          {left !== undefined && left <= LOW_STOCK_THRESHOLD ? (
+            <p className="mt-3 inline-block rounded-full bg-pink/25 px-3 py-1 text-sm font-medium text-pink-deep">
+              {soldOut ? dict.stickerSheets.soldOut : dict.stickerSheets.onlyLeft.replace("{n}", String(left))}
+            </p>
+          ) : null}
+          {soldOut ? (
+            <div className="store-card mt-6 px-5 py-6 sm:px-7 sm:py-7">
+              <p className="font-serif text-2xl text-chocolate">{dict.stickerSheets.soldOut}</p>
+              <p className="body-copy mt-2">{dict.mailClub.soldOutNote}</p>
+              <Link href={hrefFor(raw, "/snail-mail-club")} className="btn-secondary btn-inline mt-4">
+                {dict.mailClub.soldOutCta}
+              </Link>
+            </div>
+          ) : (
           <div className="store-card mt-6 px-5 py-6 sm:px-7 sm:py-7 lg:sticky lg:top-28">
             <SnailMailPackagePicker
               locale={raw}
@@ -96,6 +116,7 @@ export default async function ClubIssuePage({
               }}
             />
           </div>
+          )}
           <div className="mt-10 lg:hidden">
             <ClubDetails dict={dict} />
           </div>

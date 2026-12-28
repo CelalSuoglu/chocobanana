@@ -329,7 +329,9 @@
     "issueCta": "中身を見て参加する",
     "fromPrice": "{price}から",
     "startsWith": "パッケージは{month}の封筒から始まり、その後毎月1通届きます。",
-    "issueLabel": "第{n}号"
+    "issueLabel": "第{n}号",
+    "soldOutNote": "この封筒は売り切れです。別の月を選んでメンバーシップを始めてください。",
+    "soldOutCta": "ほかの月を見る"
   },
   "pastLetters": {
     "eyebrow": "アーカイブより",

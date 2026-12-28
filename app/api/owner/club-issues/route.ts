@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth/session";
 import { BUILT_IN_CLUB_ISSUES, issueSlugFor } from "@/lib/catalog/club-issues";
 import { listClubIssueRows, upsertClubIssue } from "@/lib/catalog/shop-db";
+import { clubIssueStockKey, setStockLeft } from "@/lib/catalog/stock";
 import { isDatabaseConfigured } from "@/lib/db";
 import { isAllowedMediaUrl, isVideoUrl } from "@/lib/media";
 
@@ -21,6 +22,11 @@ export async function POST(request: Request) {
   const titleEn = String(body.titleEn ?? "").trim().slice(0, 160);
   const bodyEn = String(body.bodyEn ?? "").trim().slice(0, 4000);
   const number = Number(body.number);
+  const stockRaw = String(body.stock ?? "").trim();
+  const stock = stockRaw === "" ? null : Number(stockRaw);
+  if (stock !== null && (!Number.isInteger(stock) || stock < 0 || stock > 9999)) {
+    return fail("Envelopes left must be a whole number (0 = sold out), or empty for unlimited.");
+  }
   const media = Array.isArray(body.media) ? body.media.map(String).filter(isAllowedMediaUrl).slice(0, 12) : [];
 
   const rows = await listClubIssueRows();
@@ -63,6 +69,8 @@ export async function POST(request: Request) {
     mediaUrls: media,
     active: row?.active ?? true,
   });
+
+  await setStockLeft(clubIssueStockKey(slug), stock);
 
   revalidatePath("/owner/club");
   return Response.json({ ok: true, slug });

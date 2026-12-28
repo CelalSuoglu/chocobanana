@@ -329,7 +329,9 @@
     "issueCta": "İçine bak ve katıl",
     "fromPrice": "{price}'dan başlayan",
     "startsWith": "Paketin {month} zarfıyla başlar, sonra her ay bir zarf gelir.",
-    "issueLabel": "sayı {n}"
+    "issueLabel": "sayı {n}",
+    "soldOutNote": "Bu zarf tükendi. Üyeliğini başlatmak için başka bir ay seç.",
+    "soldOutCta": "Diğer aylara bak"
   },
   "pastLetters": {
     "eyebrow": "arşivden",

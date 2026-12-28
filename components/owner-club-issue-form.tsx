@@ -12,6 +12,8 @@ type Initial = {
   bodyEn?: string;
   media?: string[];
   builtIn?: boolean;
+  /** Envelopes left ("" = unlimited, "0" = sold out). */
+  stock?: string;
 };
 
 const MONTHS = [
@@ -53,6 +55,7 @@ export function OwnerClubIssueForm({
               number: form.get("number"),
               titleEn: form.get("titleEn"),
               bodyEn: form.get("bodyEn"),
+              stock: form.get("stock"),
               media,
             }),
           });
@@ -93,10 +96,19 @@ export function OwnerClubIssueForm({
           </>
         )}
         <label className="grid gap-1.5 text-sm">
-          <span className="font-medium text-chocolate">Issue number</span>
+          <span className="font-medium text-chocolate">Issue number (01, 02…)</span>
           <input name="number" inputMode="numeric" required defaultValue={initial.number ?? suggested?.number} className="owner-input w-full" />
         </label>
       </div>
+
+      <label className="grid max-w-xs gap-1.5 text-sm">
+        <span className="font-medium text-chocolate">Envelopes left</span>
+        <input name="stock" inputMode="numeric" defaultValue={initial.stock ?? ""} className="owner-input w-full" placeholder="Empty = unlimited" />
+        <span className="text-xs text-chocolate-soft">
+          Type 0 to show &ldquo;Sold out&rdquo;. Leave empty for unlimited. It goes down by one
+          for each package sold.
+        </span>
+      </label>
 
       <label className="grid gap-1.5 text-sm">
         <span className="font-medium text-chocolate">Title</span>

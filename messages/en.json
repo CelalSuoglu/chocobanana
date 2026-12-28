@@ -329,7 +329,9 @@
     "issueCta": "See inside & join",
     "fromPrice": "from {price}",
     "startsWith": "Your package starts with the {month} envelope, then one envelope each month after.",
-    "issueLabel": "issue {n}"
+    "issueLabel": "issue {n}",
+    "soldOutNote": "This envelope is sold out. Choose another month to start your membership.",
+    "soldOutCta": "See other months"
   },
   "pastLetters": {
     "eyebrow": "from the archive",

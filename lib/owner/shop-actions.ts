@@ -12,7 +12,7 @@ import {
   upsertClubIssue,
   upsertShopProduct,
 } from "@/lib/catalog/shop-db";
-import { setStockLeft } from "@/lib/catalog/stock";
+import { clubIssueStockKey, setStockLeft } from "@/lib/catalog/stock";
 
 /** Owner: set pieces left for any shop item (empty = unlimited). */
 export async function saveStockAction(formData: FormData): Promise<void> {
@@ -73,5 +73,20 @@ export async function setClubIssueActiveAction(formData: FormData): Promise<void
       active,
     });
   }
+  revalidatePath("/owner/club");
+}
+
+/** Owner: envelopes left for new members starting with an issue (empty = unlimited, 0 = sold out). */
+export async function saveIssueStockAction(formData: FormData): Promise<void> {
+  await requireOwner();
+  const slug = String(formData.get("slug") ?? "");
+  const known =
+    BUILT_IN_CLUB_ISSUES.some((issue) => issue.slug === slug) ||
+    (await listClubIssueRows()).some((row) => row.slug === slug);
+  if (!known) return;
+  const raw = String(formData.get("stock") ?? "").trim();
+  const value = raw === "" ? null : Number(raw);
+  if (value !== null && (!Number.isInteger(value) || value < 0)) return;
+  await setStockLeft(clubIssueStockKey(slug), value);
   revalidatePath("/owner/club");
 }

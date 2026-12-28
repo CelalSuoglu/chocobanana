@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { OwnerClubIssueForm } from "@/components/owner-club-issue-form";
 import { getClubIssue, issueMonthLabel } from "@/lib/catalog/club-issues";
 import { loadClubIssues } from "@/lib/catalog/shop-db";
+import { clubIssueStockKey, getStockLeft } from "@/lib/catalog/stock";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ export default async function OwnerEditClubIssuePage({ params }: PageProps<"/own
   await loadClubIssues();
   const issue = getClubIssue(slug);
   if (!issue) notFound();
+  const left = await getStockLeft(clubIssueStockKey(issue.slug));
 
   return (
     <div>
@@ -27,6 +29,7 @@ export default async function OwnerEditClubIssuePage({ params }: PageProps<"/own
           bodyEn: issue.bodyEn ?? "",
           media: issue.images,
           builtIn: issue.builtIn,
+          stock: left === undefined ? "" : String(left),
         }}
       />
     </div>

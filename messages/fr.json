@@ -329,7 +329,9 @@
     "issueCta": "Voir le contenu et rejoindre",
     "fromPrice": "à partir de {price}",
     "startsWith": "Votre forfait commence avec l'enveloppe de {month}, puis une enveloppe chaque mois.",
-    "issueLabel": "numéro {n}"
+    "issueLabel": "numéro {n}",
+    "soldOutNote": "Cette enveloppe est épuisée. Choisissez un autre mois pour commencer votre abonnement.",
+    "soldOutCta": "Voir les autres mois"
   },
   "pastLetters": {
     "eyebrow": "dans les archives",
